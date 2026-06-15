@@ -16,17 +16,16 @@
           <h1 id="welcomeTitle">Welcome</h1>
         </div>
         <div class="header-actions">
-          <a class="ghost-link" href="progress.html">Week 3 Progress</a>
           <button class="ghost-button" id="logoutBtn" type="button">Logout</button>
         </div>
       </header>
 
-      <!-- US04 Add food item: captures the core pantry fields from the Week 2 report. -->
+      <!-- Add food item form for the current user's private pantry. -->
       <section class="panel">
         <div class="panel-header">
           <div>
             <h2>Add Food Item</h2>
-            <p>US04 requires basic food details for pantry tracking.</p>
+            <p>Record the food details needed to keep your pantry up to date.</p>
           </div>
         </div>
         <form class="food-form" id="foodForm">
@@ -65,12 +64,19 @@
         </form>
       </section>
 
-      <!-- US05 View pantry list: pantry.js filters records by the current user's id. -->
+      <!-- Display private pantry records and their expiry-risk labels. -->
       <section class="panel">
         <div class="panel-header">
           <div>
             <h2>Pantry List</h2>
-            <p>US05 shows only records owned by the logged-in user.</p>
+            <p>Search your private pantry and identify food that needs attention.</p>
+            <!-- Risk legend explains how expiry dates are converted into colour-coded labels. -->
+            <div class="risk-legend" aria-label="Expiry risk colour guide">
+              <span><span class="risk-badge risk-expired">Expired</span> Past expiry date</span>
+              <span><span class="risk-badge risk-high">High</span> Expires in 0-3 days</span>
+              <span><span class="risk-badge risk-medium">Medium</span> Expires in 4-7 days</span>
+              <span><span class="risk-badge risk-low">Low</span> Expires after 7 days</span>
+            </div>
           </div>
           <input class="search-input" id="searchFood" type="search" placeholder="Search pantry">
         </div>
@@ -83,6 +89,7 @@
                 <th>Qty</th>
                 <th>Purchased</th>
                 <th>Expires</th>
+                <th>Risk</th>
                 <th>Price</th>
               </tr>
             </thead>

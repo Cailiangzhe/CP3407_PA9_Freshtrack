@@ -1,5 +1,6 @@
 const authState = FreshTrackStore.loadState();
 
+// Switches the authentication panel between the login and registration forms.
 function setAuthMode(mode) {
   const isLogin = mode === "login";
   document.querySelector("#loginTab").classList.toggle("active", isLogin);
@@ -8,10 +9,12 @@ function setAuthMode(mode) {
   document.querySelector("#registerForm").hidden = isLogin;
 }
 
+// Converts all fields in a form into a plain JavaScript object.
 function readForm(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+// Validates and stores a new account, starts its session, and opens the pantry page.
 function registerUser(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -37,6 +40,7 @@ function registerUser(event) {
   goToPage("pantry.html");
 }
 
+// Checks the submitted credentials and starts a session for a valid registered user.
 function loginUser(event) {
   event.preventDefault();
   const data = readForm(event.currentTarget);
@@ -54,6 +58,7 @@ function loginUser(event) {
   goToPage("pantry.html");
 }
 
+// Connects the authentication tabs and forms to their click and submit handlers.
 function bindAuthEvents() {
   redirectLoggedInUser(authState);
   document.querySelector("#loginTab").addEventListener("click", () => setAuthMode("login"));

@@ -5,6 +5,20 @@ function renderWelcome() {
   document.querySelector("#welcomeTitle").textContent = `Welcome, ${currentUser.name}`;
 }
 
+function getExpiryRisk(expiryDate) {
+  const [year, month, day] = expiryDate.split("-").map(Number);
+  const expiry = new Date(year, month - 1, day);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysUntilExpiry = Math.round((expiry - today) / 86400000);
+
+  // US06: Risk thresholds make urgent pantry items visible at a glance.
+  if (daysUntilExpiry < 0) return { label: "Expired", className: "expired" };
+  if (daysUntilExpiry <= 3) return { label: "High", className: "high" };
+  if (daysUntilExpiry <= 7) return { label: "Medium", className: "medium" };
+  return { label: "Low", className: "low" };
+}
+
 function renderFoods() {
   const query = document.querySelector("#searchFood").value.trim().toLowerCase();
   const foods = FreshTrackStore.getCurrentUserFoods(pantryState).filter((food) => {
@@ -12,16 +26,21 @@ function renderFoods() {
   });
 
   document.querySelector("#emptyState").hidden = foods.length > 0;
-  document.querySelector("#foodTableBody").innerHTML = foods.map((food) => `
-    <tr>
-      <td>${FreshTrackStore.escapeHtml(food.name)}</td>
-      <td>${FreshTrackStore.escapeHtml(food.category)}</td>
-      <td>${FreshTrackStore.escapeHtml(food.quantity)}</td>
-      <td>${FreshTrackStore.escapeHtml(food.purchaseDate)}</td>
-      <td>${FreshTrackStore.escapeHtml(food.expiryDate)}</td>
-      <td>${FreshTrackStore.escapeHtml(FreshTrackStore.formatMoney(food.price))}</td>
-    </tr>
-  `).join("");
+  document.querySelector("#foodTableBody").innerHTML = foods.map((food) => {
+    const risk = getExpiryRisk(food.expiryDate);
+
+    return `
+      <tr>
+        <td>${FreshTrackStore.escapeHtml(food.name)}</td>
+        <td>${FreshTrackStore.escapeHtml(food.category)}</td>
+        <td>${FreshTrackStore.escapeHtml(food.quantity)}</td>
+        <td>${FreshTrackStore.escapeHtml(food.purchaseDate)}</td>
+        <td>${FreshTrackStore.escapeHtml(food.expiryDate)}</td>
+        <td><span class="risk-badge risk-${risk.className}">${risk.label}</span></td>
+        <td>${FreshTrackStore.escapeHtml(FreshTrackStore.formatMoney(food.price))}</td>
+      </tr>
+    `;
+  }).join("");
 }
 
 function readFoodForm(form) {

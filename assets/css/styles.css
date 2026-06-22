@@ -29,10 +29,6 @@ select {
   font: inherit;
 }
 
-a {
-  color: inherit;
-}
-
 .app-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
@@ -63,37 +59,6 @@ a {
 .hero-panel p {
   max-width: 720px;
   line-height: 1.6;
-}
-
-.page-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
-}
-
-.page-link,
-.ghost-link {
-  border-radius: 6px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.page-link {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  padding: 10px 12px;
-}
-
-.page-link.active {
-  background: #ffffff;
-  color: var(--green-dark);
-}
-
-.ghost-link {
-  background: var(--surface-soft);
-  color: var(--green-dark);
-  padding: 10px 14px;
 }
 
 .eyebrow {
@@ -136,7 +101,6 @@ a {
 .workspace,
 .panel,
 .workspace-header,
-.progress-grid,
 .table-wrap {
   min-width: 0;
 }
@@ -298,43 +262,55 @@ th {
   text-transform: uppercase;
 }
 
-.progress-grid {
-  display: grid;
-  gap: 18px;
-  margin-top: 22px;
+.risk-badge {
+  display: inline-block;
+  min-width: 72px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
 }
 
-.board-columns {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+.risk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 14px;
 }
 
-.board-column {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-soft);
-  padding: 16px;
-}
-
-.board-column h3 {
-  margin: 0 0 10px;
-}
-
-.board-column ul {
-  margin: 0;
-  padding-left: 18px;
+.risk-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--muted);
-  line-height: 1.7;
+  font-size: 0.82rem;
+  white-space: nowrap;
 }
 
-.burndown-image {
-  display: block;
-  width: 100%;
-  max-width: 960px;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+.risk-legend .risk-badge {
+  min-width: 66px;
+  padding: 5px 8px;
+}
+
+.risk-expired {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.risk-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.risk-medium {
+  background: #fff1c7;
+  color: #704800;
+}
+
+.risk-low {
+  background: #dff3e6;
+  color: #18492f;
 }
 
 .empty-state {
@@ -372,9 +348,6 @@ th {
     max-width: none;
   }
 
-  .board-columns {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 560px) {

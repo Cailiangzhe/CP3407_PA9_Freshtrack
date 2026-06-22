@@ -25,10 +25,12 @@ const FreshTrackStore = (() => {
     sessionUserId: null
   };
 
+  // Creates an independent copy of the default state so the original demo data is not changed.
   function cloneDefaultState() {
     return JSON.parse(JSON.stringify(defaultState));
   }
 
+  // Loads the saved application state, or returns the default state when no valid data exists.
   function loadState() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return cloneDefaultState();
@@ -40,18 +42,22 @@ const FreshTrackStore = (() => {
     }
   }
 
+  // Saves the complete application state in the browser's local storage.
   function saveState(state) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
+  // Generates a unique ID for a new user or food record using the supplied prefix.
   function createId(prefix) {
     return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`;
   }
 
+  // Returns the currently logged-in user, or null when there is no active session.
   function getCurrentUser(state) {
     return state.users.find((user) => user.id === state.sessionUserId) || null;
   }
 
+  // Returns only the food records owned by the currently logged-in user.
   function getCurrentUserFoods(state) {
     const user = getCurrentUser(state);
     if (!user) return [];
@@ -60,6 +66,7 @@ const FreshTrackStore = (() => {
     return state.foods.filter((food) => food.userId === user.id);
   }
 
+  // Escapes special HTML characters before user-provided values are displayed on the page.
   function escapeHtml(value) {
     return String(value)
       .replaceAll("&", "&amp;")
@@ -69,6 +76,7 @@ const FreshTrackStore = (() => {
       .replaceAll("'", "&#039;");
   }
 
+  // Converts a numeric price into a dollar value with two decimal places.
   function formatMoney(value) {
     return `$${Number(value || 0).toFixed(2)}`;
   }

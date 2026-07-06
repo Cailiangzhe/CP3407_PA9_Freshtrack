@@ -2,10 +2,12 @@ const pantryState = FreshTrackStore.loadState();
 const currentUser = requireLoggedInUser(pantryState);
 let editingFoodId = null;
 
+// Displays the current user's name in the private pantry workspace heading.
 function renderWelcome() {
   document.querySelector("#welcomeTitle").textContent = `Welcome, ${currentUser.name}`;
 }
 
+// Calculates and returns the expiry-risk label and CSS class for a food expiry date.
 function getExpiryRisk(expiryDate) {
   const [year, month, day] = expiryDate.split("-").map(Number);
   const expiry = new Date(year, month - 1, day);
@@ -20,6 +22,7 @@ function getExpiryRisk(expiryDate) {
   return { label: "Low", className: "low" };
 }
 
+// Filters the current user's foods and renders matching records in the pantry table.
 function renderFoods() {
   const query = document.querySelector("#searchFood").value.trim().toLowerCase();
   const foods = FreshTrackStore.getCurrentUserFoods(pantryState).filter((food) => {
@@ -50,10 +53,12 @@ function renderFoods() {
   }).join("");
 }
 
+// Converts the add-food form fields into a plain JavaScript object.
 function readFoodForm(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
+// Checks that a visible date field uses a real YYYY-MM-DD calendar date.
 function isValidDateString(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
 
@@ -63,6 +68,7 @@ function isValidDateString(value) {
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
 
+// Validates the purchase and expiry dates before a record is saved.
 function validateFoodDates(data) {
   if (!isValidDateString(data.purchaseDate) || !isValidDateString(data.expiryDate)) {
     showToast("Please use YYYY-MM-DD date format.");
@@ -77,6 +83,7 @@ function validateFoodDates(data) {
   return true;
 }
 
+// Opens the browser date picker while keeping the visible field in YYYY-MM-DD format.
 function openDatePicker(button) {
   const form = document.querySelector("#foodForm");
   const textInput = form.elements[button.dataset.dateTarget];
@@ -91,6 +98,7 @@ function openDatePicker(button) {
   }
 }
 
+// Copies the selected browser date into the visible text field.
 function applyPickedDate(event) {
   const pickerInput = event.currentTarget;
   const button = document.querySelector(`[data-picker-target="${pickerInput.id}"]`);
@@ -99,6 +107,7 @@ function applyPickedDate(event) {
   if (pickerInput.value) textInput.value = pickerInput.value;
 }
 
+// Builds a new or updated pantry record owned by the current user.
 function buildFoodRecord(data, existingFood) {
   return {
     id: existingFood?.id || FreshTrackStore.createId("food"),
@@ -112,6 +121,7 @@ function buildFoodRecord(data, existingFood) {
   };
 }
 
+// Clears edit mode and restores the form to its add-food state.
 function resetFoodForm(form) {
   editingFoodId = null;
   form.reset();
@@ -121,6 +131,7 @@ function resetFoodForm(form) {
   document.querySelector("#cancelEditBtn").hidden = true;
 }
 
+// Creates a new food record or updates the selected record for the current user.
 function saveFood(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -153,6 +164,7 @@ function saveFood(event) {
   renderFoods();
 }
 
+// Loads an existing current-user food record into the form for editing.
 function startEditingFood(foodId) {
   const food = FreshTrackStore.getCurrentUserFoods(pantryState).find((item) => item.id === foodId);
   if (!food) {
@@ -173,6 +185,7 @@ function startEditingFood(foodId) {
   form.name.focus();
 }
 
+// Deletes a current-user food record from localStorage.
 function deleteFood(foodId) {
   const food = FreshTrackStore.getCurrentUserFoods(pantryState).find((item) => item.id === foodId);
   if (!food) {
@@ -188,6 +201,7 @@ function deleteFood(foodId) {
   renderFoods();
 }
 
+// Routes table action button clicks to edit or delete handlers.
 function handleFoodTableAction(event) {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
@@ -196,12 +210,14 @@ function handleFoodTableAction(event) {
   if (button.dataset.action === "delete") deleteFood(button.dataset.id);
 }
 
+// Ends the current session and returns the user to the login page.
 function logoutUser() {
   pantryState.sessionUserId = null;
   FreshTrackStore.saveState(pantryState);
   goToPage("index.html");
 }
 
+// Connects the pantry form, search field, and logout button to their event handlers.
 function bindPantryEvents() {
   if (!currentUser) return;
 

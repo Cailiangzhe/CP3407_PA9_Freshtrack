@@ -152,6 +152,12 @@ select {
   gap: 14px;
 }
 
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 label {
   display: grid;
   gap: 6px;
@@ -174,6 +180,42 @@ input:focus,
 select:focus {
   border-color: var(--green);
   outline: 3px solid rgba(47, 125, 79, 0.16);
+}
+
+.date-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  position: relative;
+}
+
+.date-field input[type="text"] {
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.native-date-picker {
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 1px;
+}
+
+.date-picker-button {
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--surface-soft);
+  color: var(--green-dark);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 12px;
+}
+
+.date-picker-button:hover {
+  background: #dff3e6;
 }
 
 .primary-button {
@@ -246,7 +288,7 @@ select:focus {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
+  min-width: 860px;
 }
 
 th,
@@ -311,6 +353,32 @@ th {
 .risk-low {
   background: #dff3e6;
   color: #18492f;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.table-button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--green-dark);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 10px;
+}
+
+.table-button:hover {
+  border-color: var(--green);
+}
+
+.table-button.danger {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .empty-state {

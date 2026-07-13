@@ -9,25 +9,16 @@ function renderWelcome() {
 
 // Calculates and returns the expiry-risk label and CSS class for a food expiry date.
 function getExpiryRisk(expiryDate) {
-  const [year, month, day] = expiryDate.split("-").map(Number);
-  const expiry = new Date(year, month - 1, day);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const daysUntilExpiry = Math.round((expiry - today) / 86400000);
-
-  // US06: Risk thresholds make urgent pantry items visible at a glance.
-  if (daysUntilExpiry < 0) return { label: "Expired", className: "expired" };
-  if (daysUntilExpiry <= 3) return { label: "High", className: "high" };
-  if (daysUntilExpiry <= 7) return { label: "Medium", className: "medium" };
-  return { label: "Low", className: "low" };
+  return FreshTrackPantry.getExpiryRisk(expiryDate);
 }
 
 // Filters the current user's foods and renders matching records in the pantry table.
 function renderFoods() {
   const query = document.querySelector("#searchFood").value.trim().toLowerCase();
-  const foods = FreshTrackStore.getCurrentUserFoods(pantryState).filter((food) => {
-    return !query || food.name.toLowerCase().includes(query) || food.category.toLowerCase().includes(query);
-  });
+  const foods = FreshTrackPantry.searchFoods(
+    FreshTrackPantry.getUserFoods(pantryState.foods, currentUser.id),
+    query
+  );
 
   document.querySelector("#emptyState").hidden = foods.length > 0;
   document.querySelector("#foodTableBody").innerHTML = foods.map((food) => {
@@ -60,23 +51,14 @@ function readFoodForm(form) {
 
 // Checks that a visible date field uses a real YYYY-MM-DD calendar date.
 function isValidDateString(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-
-  const [year, month, day] = value.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-
-  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+  return FreshTrackPantry.isValidDateString(value);
 }
 
 // Validates the purchase and expiry dates before a record is saved.
 function validateFoodDates(data) {
-  if (!isValidDateString(data.purchaseDate) || !isValidDateString(data.expiryDate)) {
-    showToast("Please use YYYY-MM-DD date format.");
-    return false;
-  }
-
-  if (new Date(data.expiryDate) < new Date(data.purchaseDate)) {
-    showToast("Expiry date cannot be before purchase date.");
+  const validation = FreshTrackPantry.validateFoodData(data);
+  if (!validation.valid) {
+    showToast(validation.message);
     return false;
   }
 
@@ -109,16 +91,12 @@ function applyPickedDate(event) {
 
 // Builds a new or updated pantry record owned by the current user.
 function buildFoodRecord(data, existingFood) {
-  return {
-    id: existingFood?.id || FreshTrackStore.createId("food"),
-    userId: currentUser.id,
-    name: data.name.trim(),
-    category: data.category,
-    quantity: Number(data.quantity),
-    purchaseDate: data.purchaseDate,
-    expiryDate: data.expiryDate,
-    price: Number(data.price)
-  };
+  return FreshTrackPantry.buildFoodRecord(
+    data,
+    currentUser.id,
+    existingFood,
+    FreshTrackStore.createId
+  );
 }
 
 // Clears edit mode and restores the form to its add-food state.
@@ -140,18 +118,22 @@ function saveFood(event) {
   if (!validateFoodDates(data)) return;
 
   if (editingFoodId) {
-    const foodIndex = pantryState.foods.findIndex((food) => {
-      return food.id === editingFoodId && food.userId === currentUser.id;
-    });
+    const result = FreshTrackPantry.updateFoodRecord(
+      pantryState.foods,
+      editingFoodId,
+      currentUser.id,
+      data,
+      FreshTrackStore.createId
+    );
 
-    if (foodIndex === -1) {
+    if (!result.updated) {
       showToast("This pantry item cannot be edited.");
       resetFoodForm(form);
       return;
     }
 
     // US07: Edited records keep the same id and remain owned by the current user.
-    pantryState.foods[foodIndex] = buildFoodRecord(data, pantryState.foods[foodIndex]);
+    pantryState.foods = result.foods;
     showToast("Food item updated.");
   } else {
     // US04: Food records capture the key fields from the Week 2 report.
@@ -194,7 +176,11 @@ function deleteFood(foodId) {
   }
 
   // US07: Delete only removes records owned by the logged-in user.
-  pantryState.foods = pantryState.foods.filter((item) => !(item.id === foodId && item.userId === currentUser.id));
+  pantryState.foods = FreshTrackPantry.deleteFoodRecord(
+    pantryState.foods,
+    foodId,
+    currentUser.id
+  ).foods;
   FreshTrackStore.saveState(pantryState);
   if (editingFoodId === foodId) resetFoodForm(document.querySelector("#foodForm"));
   showToast("Food item deleted.");

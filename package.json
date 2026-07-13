@@ -1,0 +1,9 @@
+{
+  "name": "freshtrack-iteration-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FreshTrack automated tests for Practical 7",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.js"
+  }
+}

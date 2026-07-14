@@ -79,6 +79,25 @@
     return foods.filter((food) => food.userId === userId);
   }
 
+  // Returns current-user food expiring from today through the next seven days.
+  function getUseSoonFoods(foods, userId, referenceDate = new Date()) {
+    const todayDayNumber = Date.UTC(
+      referenceDate.getFullYear(),
+      referenceDate.getMonth(),
+      referenceDate.getDate()
+    ) / MILLISECONDS_PER_DAY;
+
+    return getUserFoods(foods, userId)
+      .filter((food) => isValidDateString(food.expiryDate))
+      .filter((food) => {
+        const daysUntilExpiry = toUtcDayNumber(food.expiryDate) - todayDayNumber;
+        return daysUntilExpiry >= 0 && daysUntilExpiry <= 7;
+      })
+      .sort((firstFood, secondFood) => {
+        return toUtcDayNumber(firstFood.expiryDate) - toUtcDayNumber(secondFood.expiryDate);
+      });
+  }
+
   // Filters food records by a case-insensitive name or category search.
   function searchFoods(foods, query) {
     const normalizedQuery = String(query || "").trim().toLowerCase();
@@ -126,6 +145,7 @@
     buildFoodRecord,
     deleteFoodRecord,
     getExpiryRisk,
+    getUseSoonFoods,
     getUserFoods,
     isValidDateString,
     searchFoods,

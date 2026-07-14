@@ -281,6 +281,46 @@ select:focus {
   max-width: 260px;
 }
 
+.pantry-controls {
+  display: grid;
+  width: min(100%, 300px);
+  gap: 10px;
+}
+
+.pantry-controls .search-input {
+  width: 100%;
+  max-width: none;
+}
+
+.view-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  padding: 4px;
+}
+
+.view-toggle-button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.view-toggle-button:hover {
+  color: var(--green-dark);
+}
+
+.view-toggle-button.active {
+  background: var(--green);
+  color: #ffffff;
+}
+
 .table-wrap {
   overflow-x: auto;
 }
@@ -414,6 +454,10 @@ th {
 
   .search-input {
     max-width: none;
+  }
+
+  .pantry-controls {
+    width: 100%;
   }
 
 }

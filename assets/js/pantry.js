@@ -1,6 +1,7 @@
 const pantryState = FreshTrackStore.loadState();
 const currentUser = requireLoggedInUser(pantryState);
 let editingFoodId = null;
+let pantryView = "all";
 
 // Displays the current user's name in the private pantry workspace heading.
 function renderWelcome() {
@@ -15,12 +16,24 @@ function getExpiryRisk(expiryDate) {
 // Filters the current user's foods and renders matching records in the pantry table.
 function renderFoods() {
   const query = document.querySelector("#searchFood").value.trim().toLowerCase();
+  const viewFoods = pantryView === "use-soon"
+    ? FreshTrackPantry.getUseSoonFoods(pantryState.foods, currentUser.id)
+    : FreshTrackPantry.getUserFoods(pantryState.foods, currentUser.id);
   const foods = FreshTrackPantry.searchFoods(
-    FreshTrackPantry.getUserFoods(pantryState.foods, currentUser.id),
+    viewFoods,
     query
   );
 
-  document.querySelector("#emptyState").hidden = foods.length > 0;
+  const emptyState = document.querySelector("#emptyState");
+  emptyState.hidden = foods.length > 0;
+  if (query) {
+    emptyState.textContent = "No pantry items match your search.";
+  } else if (pantryView === "use-soon") {
+    emptyState.textContent = "No food needs to be used soon.";
+  } else {
+    emptyState.textContent = "No pantry records yet. Add your first food item above.";
+  }
+
   document.querySelector("#foodTableBody").innerHTML = foods.map((food) => {
     const risk = getExpiryRisk(food.expiryDate);
 
@@ -42,6 +55,25 @@ function renderFoods() {
       </tr>
     `;
   }).join("");
+}
+
+// Changes the active pantry view and refreshes the table with the selected records.
+function setPantryView(view) {
+  if (!["all", "use-soon"].includes(view)) return;
+
+  pantryView = view;
+  document.querySelectorAll("#pantryViewToggle button[data-view]").forEach((button) => {
+    const isActive = button.dataset.view === pantryView;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+  renderFoods();
+}
+
+// Reads a pantry-view button click and activates its requested view.
+function handlePantryViewChange(event) {
+  const button = event.target.closest("button[data-view]");
+  if (button) setPantryView(button.dataset.view);
 }
 
 // Converts the add-food form fields into a plain JavaScript object.
@@ -211,6 +243,7 @@ function bindPantryEvents() {
   renderFoods();
   document.querySelector("#foodForm").addEventListener("submit", saveFood);
   document.querySelector("#searchFood").addEventListener("input", renderFoods);
+  document.querySelector("#pantryViewToggle").addEventListener("click", handlePantryViewChange);
   document.querySelector("#logoutBtn").addEventListener("click", logoutUser);
   document.querySelector("#foodTableBody").addEventListener("click", handleFoodTableAction);
   document.querySelector("#cancelEditBtn").addEventListener("click", () => resetFoodForm(document.querySelector("#foodForm")));

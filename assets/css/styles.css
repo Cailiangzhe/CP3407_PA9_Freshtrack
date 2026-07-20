@@ -228,6 +228,11 @@ select:focus {
   background: var(--green-dark);
 }
 
+.primary-button:disabled {
+  background: #9aa79f;
+  cursor: not-allowed;
+}
+
 .ghost-button {
   background: var(--surface-soft);
   color: var(--green-dark);
@@ -319,6 +324,84 @@ select:focus {
 .view-toggle-button.active {
   background: var(--green);
   color: #ffffff;
+}
+
+.compact-form,
+.outcome-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.outcome-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  max-width: 860px;
+}
+
+.shopping-list {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.shopping-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+}
+
+.shopping-item input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.shopping-item.completed span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recipe-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  padding: 16px;
+}
+
+.recipe-card p {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.outcome-history {
+  margin-top: 18px;
+}
+
+.compact-table {
+  min-width: 520px;
 }
 
 .table-wrap {
@@ -460,6 +543,14 @@ th {
     width: 100%;
   }
 
+  .outcome-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .outcome-form .primary-button {
+    grid-column: 1 / -1;
+  }
+
 }
 
 @media (max-width: 560px) {
@@ -477,5 +568,15 @@ th {
 
   .food-form {
     grid-template-columns: 1fr;
+  }
+
+  .compact-form,
+  .outcome-form,
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .outcome-form .primary-button {
+    grid-column: auto;
   }
 }

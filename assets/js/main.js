@@ -21,6 +21,11 @@ function goToPage(path) {
   window.location.href = path;
 }
 
+// Notifies page modules that shared localStorage data has changed.
+function notifyDataChange() {
+  window.dispatchEvent(new Event("freshtrack:data-changed"));
+}
+
 // Protects private pages by returning the logged-in user or redirecting to the login page.
 function requireLoggedInUser(state) {
   const user = FreshTrackStore.getCurrentUser(state);

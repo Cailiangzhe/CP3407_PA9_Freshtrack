@@ -117,6 +117,76 @@
         </div>
         <p class="empty-state" id="emptyState" hidden>No pantry records yet. Add your first food item above.</p>
       </section>
+
+      <!-- US09: Private manual shopping list with completion controls. -->
+      <section class="panel" id="shoppingSection">
+        <div class="panel-header">
+          <div>
+            <h2>Shopping List</h2>
+            <p>Plan grocery purchases and tick off items while shopping.</p>
+          </div>
+        </div>
+        <form class="compact-form" id="shoppingForm">
+          <label>
+            Item name
+            <input name="name" type="text" placeholder="Bread" required>
+          </label>
+          <button class="primary-button" type="submit">Add item</button>
+        </form>
+        <ul class="shopping-list" id="shoppingList"></ul>
+        <p class="empty-state" id="shoppingEmptyState">No shopping items yet.</p>
+      </section>
+
+      <!-- US10: Simple recipe suggestions use a small local recipe collection. -->
+      <section class="panel" id="recipeSection">
+        <div class="panel-header">
+          <div>
+            <h2>Recipe Suggestions</h2>
+            <p>Use pantry food in simple recipes before it goes to waste.</p>
+          </div>
+        </div>
+        <div class="recipe-grid" id="recipeList"></div>
+        <p class="empty-state" id="recipeEmptyState">Add matching pantry food to see recipe suggestions.</p>
+      </section>
+
+      <!-- US11: Record how pantry food was used and keep a private outcome history. -->
+      <section class="panel" id="outcomeSection">
+        <div class="panel-header">
+          <div>
+            <h2>Food Outcomes</h2>
+            <p>Record whether food was eaten, expired, discarded, or donated.</p>
+          </div>
+        </div>
+        <form class="outcome-form" id="outcomeForm">
+          <label>
+            Pantry food
+            <select id="outcomeFood" name="foodId" required></select>
+          </label>
+          <label>
+            Outcome
+            <select name="outcome" required>
+              <option value="Eaten">Eaten</option>
+              <option value="Expired">Expired</option>
+              <option value="Discarded">Discarded</option>
+              <option value="Donated">Donated</option>
+            </select>
+          </label>
+          <button class="primary-button" id="recordOutcomeBtn" type="submit">Record outcome</button>
+        </form>
+        <div class="table-wrap outcome-history">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Food</th>
+                <th>Outcome</th>
+                <th>Recorded</th>
+              </tr>
+            </thead>
+            <tbody id="outcomeTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="outcomeEmptyState">No food outcomes recorded yet.</p>
+      </section>
     </section>
   </main>
 
@@ -125,6 +195,12 @@
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/pantry-utils.js"></script>
+  <script src="assets/js/shopping-utils.js"></script>
+  <script src="assets/js/recipe-utils.js"></script>
+  <script src="assets/js/outcome-utils.js"></script>
   <script src="assets/js/pantry.js"></script>
+  <script src="assets/js/shopping.js"></script>
+  <script src="assets/js/recipes.js"></script>
+  <script src="assets/js/outcomes.js"></script>
 </body>
 </html>

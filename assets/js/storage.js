@@ -22,6 +22,8 @@ const FreshTrackStore = (() => {
         price: 3.50
       }
     ],
+    shoppingItems: [],
+    foodOutcomes: [],
     sessionUserId: null
   };
 

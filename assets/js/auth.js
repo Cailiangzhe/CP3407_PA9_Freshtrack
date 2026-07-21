@@ -1,5 +1,12 @@
 const authState = FreshTrackStore.loadState();
 
+// Provides the current prototype's user lookup behind the repository interface used by authentication.
+const authUserRepository = {
+  findUserByEmail(email) {
+    return authState.users.find((user) => user.email.toLowerCase() === email) || null;
+  }
+};
+
 // Switches the authentication panel between the login and registration forms.
 function setAuthMode(mode) {
   const isLogin = mode === "login";
@@ -40,20 +47,23 @@ function registerUser(event) {
   goToPage("pantry.html");
 }
 
-// Checks the submitted credentials and starts a session for a valid registered user.
-function loginUser(event) {
+// Checks the submitted credentials through the authentication service and opens a valid session.
+async function loginUser(event) {
   event.preventDefault();
   const data = readForm(event.currentTarget);
-  const email = data.email.trim().toLowerCase();
-  const user = authState.users.find((item) => item.email.toLowerCase() === email && item.password === data.password);
+  const result = await FreshTrackAuthService.authenticateUser({
+    email: data.email,
+    password: data.password,
+    userRepository: authUserRepository,
+    session: authState
+  });
 
-  if (!user) {
-    showToast("Invalid email or password.");
+  if (!result.success) {
+    showToast(result.message);
     return;
   }
 
-  // US02: The active session stores which user owns the current workspace.
-  authState.sessionUserId = user.id;
+  // US02: The authentication service stores which user owns the current workspace.
   FreshTrackStore.saveState(authState);
   goToPage("pantry.html");
 }

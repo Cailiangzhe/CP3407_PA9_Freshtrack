@@ -2,8 +2,10 @@
   "name": "freshtrack-iteration-2",
   "version": "1.0.0",
   "private": true,
-  "description": "FreshTrack automated tests for Practical 7",
+  "description": "FreshTrack automated test suite",
   "scripts": {
-    "test": "node --test --test-isolation=none tests/*.test.js"
+    "test": "node --test --test-isolation=none tests/*.test.js",
+    "test:mock": "node --test --test-isolation=none tests/auth-service.mock.test.js",
+    "test:backend": "python -m unittest discover -s tests -p \"test_*.py\""
   }
 }

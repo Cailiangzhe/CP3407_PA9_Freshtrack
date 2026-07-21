@@ -17,7 +17,7 @@ CREATE USER IF NOT EXISTS 'freshtrack_app'@'localhost'
 IDENTIFIED BY 'replace-with-a-local-password';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
-ON freshtrack.*
+ON freshtrack_cp3407.*
 TO 'freshtrack_app'@'localhost';
 
 FLUSH PRIVILEGES;
@@ -33,7 +33,7 @@ Create `.env` from `.env.example` and enter the local MySQL password and a long 
 FLASK_SECRET_KEY=replace-with-a-long-random-value
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
-MYSQL_DATABASE=freshtrack
+MYSQL_DATABASE=freshtrack_cp3407
 MYSQL_USER=freshtrack_app
 MYSQL_PASSWORD=replace-with-your-local-password
 ```
@@ -82,4 +82,3 @@ Run the Flask backend tests without connecting to MySQL:
 ```bash
 npm run test:backend
 ```
-

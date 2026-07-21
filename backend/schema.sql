@@ -1,8 +1,8 @@
-CREATE DATABASE IF NOT EXISTS freshtrack
+CREATE DATABASE IF NOT EXISTS freshtrack_cp3407
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE freshtrack;
+USE freshtrack_cp3407;
 
 CREATE TABLE IF NOT EXISTS users (
   id VARCHAR(64) PRIMARY KEY,
@@ -49,4 +49,3 @@ CREATE TABLE IF NOT EXISTS food_outcomes (
   CONSTRAINT fk_outcomes_food FOREIGN KEY (food_id) REFERENCES foods(id) ON DELETE SET NULL,
   INDEX idx_outcomes_user_recorded (user_id, recorded_at)
 );
-

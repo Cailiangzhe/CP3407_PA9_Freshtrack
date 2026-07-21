@@ -11,7 +11,7 @@ def build_database_url():
         password=os.getenv("MYSQL_PASSWORD", ""),
         host=os.getenv("MYSQL_HOST", "127.0.0.1"),
         port=int(os.getenv("MYSQL_PORT", "3306")),
-        database=os.getenv("MYSQL_DATABASE", "freshtrack"),
+        database=os.getenv("MYSQL_DATABASE", "freshtrack_cp3407"),
         query={"charset": "utf8mb4"},
     )
 
@@ -24,4 +24,3 @@ def load_config():
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",
     }
-

@@ -6,7 +6,7 @@
   <title>FreshTrack - Pantry</title>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-page="pantry">
+<body data-page="pantry" hidden>
   <main class="app-shell">
     <!-- Private user workspace: this page is protected by main.js. -->
     <section class="workspace">
@@ -193,6 +193,7 @@
   <!-- Short feedback message for add-food and logout actions. -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="assets/js/storage.js"></script>
+  <script src="assets/js/api.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/pantry-utils.js"></script>
   <script src="assets/js/shopping-utils.js"></script>

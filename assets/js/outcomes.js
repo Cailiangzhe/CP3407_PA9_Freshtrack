@@ -1,19 +1,10 @@
 const outcomeUser = FreshTrackStore.getCurrentUser(FreshTrackStore.loadState());
+let foodOutcomes = [];
+let outcomesLoaded = false;
 
-// Returns today's local calendar date in YYYY-MM-DD format.
-function getOutcomeDate() {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-// Refreshes the food selector and private outcome history.
+// Refreshes the food selector and private outcome history from in-memory API data.
 function renderFoodOutcomes() {
-  const state = FreshTrackStore.loadState();
-  const foods = FreshTrackStore.getCurrentUserFoods(state);
-  const outcomes = FreshTrackOutcomes.getUserOutcomes(state.foodOutcomes || [], outcomeUser.id);
+  const foods = window.FreshTrackPantryData?.getFoods() || [];
   const foodSelect = document.querySelector("#outcomeFood");
   const submitButton = document.querySelector("#recordOutcomeBtn");
   const selectedFoodId = foodSelect.value;
@@ -26,8 +17,17 @@ function renderFoodOutcomes() {
   foodSelect.disabled = foods.length === 0;
   submitButton.disabled = foods.length === 0;
 
-  document.querySelector("#outcomeEmptyState").hidden = outcomes.length > 0;
-  document.querySelector("#outcomeTableBody").innerHTML = outcomes.map((record) => {
+  const emptyState = document.querySelector("#outcomeEmptyState");
+  if (!outcomesLoaded) {
+    document.querySelector("#outcomeTableBody").innerHTML = "";
+    emptyState.textContent = "Loading food outcomes...";
+    emptyState.hidden = false;
+    return;
+  }
+
+  emptyState.textContent = "No food outcomes recorded yet.";
+  emptyState.hidden = foodOutcomes.length > 0;
+  document.querySelector("#outcomeTableBody").innerHTML = foodOutcomes.map((record) => {
     return `
       <tr>
         <td>${FreshTrackStore.escapeHtml(record.foodName)}</td>
@@ -38,39 +38,52 @@ function renderFoodOutcomes() {
   }).join("");
 }
 
-// Records a selected outcome and removes the completed food from the pantry.
-function saveFoodOutcome(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const state = FreshTrackStore.loadState();
-  const result = FreshTrackOutcomes.recordFoodOutcome(
-    state.foods,
-    state.foodOutcomes || [],
-    form.elements.foodId.value,
-    outcomeUser.id,
-    form.elements.outcome.value,
-    FreshTrackStore.createId,
-    getOutcomeDate()
-  );
-
-  if (!result.recorded) {
-    showToast("This food outcome cannot be recorded.");
-    return;
+// Loads the authenticated user's food-outcome history from MySQL.
+async function loadFoodOutcomes() {
+  try {
+    const result = await FreshTrackApi.getFoodOutcomes();
+    foodOutcomes = Array.isArray(result.outcomes) ? result.outcomes : [];
+    outcomesLoaded = true;
+    renderFoodOutcomes();
+  } catch (error) {
+    foodOutcomes = [];
+    outcomesLoaded = true;
+    renderFoodOutcomes();
+    showToast(error.message || "Unable to load food outcomes.");
   }
-
-  state.foods = result.foods;
-  state.foodOutcomes = result.outcomes;
-  FreshTrackStore.saveState(state);
-  showToast("Food outcome recorded.");
-  notifyDataChange();
 }
 
-// Connects the US11 outcome form to shared pantry-data changes.
+// Records an outcome and refreshes both outcome history and the MySQL pantry.
+async function saveFoodOutcome(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const submitButton = document.querySelector("#recordOutcomeBtn");
+  submitButton.disabled = true;
+
+  try {
+    await FreshTrackApi.createFoodOutcome(
+      form.elements.foodId.value,
+      form.elements.outcome.value
+    );
+    showToast("Food outcome recorded.");
+    await Promise.all([
+      window.FreshTrackPantryData.refresh(),
+      loadFoodOutcomes()
+    ]);
+  } catch (error) {
+    showToast(error.message || "Unable to record the food outcome.");
+  } finally {
+    submitButton.disabled = (window.FreshTrackPantryData?.getFoods() || []).length === 0;
+  }
+}
+
+// Connects the US11 form to API data and shared pantry changes.
 function bindOutcomeEvents() {
   if (!outcomeUser) return;
   renderFoodOutcomes();
   document.querySelector("#outcomeForm").addEventListener("submit", saveFoodOutcome);
   window.addEventListener("freshtrack:data-changed", renderFoodOutcomes);
+  loadFoodOutcomes();
 }
 
 bindOutcomeEvents();

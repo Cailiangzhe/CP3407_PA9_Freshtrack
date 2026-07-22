@@ -1,13 +1,21 @@
 const shoppingUser = FreshTrackStore.getCurrentUser(FreshTrackStore.loadState());
+let shoppingItems = [];
+let shoppingLoaded = false;
 
-// Renders the current user's private shopping list and completion state.
+// Renders the shopping list returned by the authenticated MySQL API.
 function renderShoppingList() {
-  const state = FreshTrackStore.loadState();
-  const items = FreshTrackShopping.getUserShoppingItems(state.shoppingItems || [], shoppingUser.id);
   const emptyState = document.querySelector("#shoppingEmptyState");
 
-  emptyState.hidden = items.length > 0;
-  document.querySelector("#shoppingList").innerHTML = items.map((item) => {
+  if (!shoppingLoaded) {
+    document.querySelector("#shoppingList").innerHTML = "";
+    emptyState.textContent = "Loading shopping items...";
+    emptyState.hidden = false;
+    return;
+  }
+
+  emptyState.textContent = "No shopping items yet.";
+  emptyState.hidden = shoppingItems.length > 0;
+  document.querySelector("#shoppingList").innerHTML = shoppingItems.map((item) => {
     const safeId = FreshTrackStore.escapeHtml(item.id);
     const safeName = FreshTrackStore.escapeHtml(item.name);
 
@@ -23,31 +31,44 @@ function renderShoppingList() {
   }).join("");
 }
 
-// Creates a manual shopping-list item for the logged-in user.
-function addShoppingItem(event) {
+// Refreshes the authenticated user's shopping list from MySQL.
+async function loadShoppingItems() {
+  try {
+    const result = await FreshTrackApi.getShoppingItems();
+    shoppingItems = Array.isArray(result.items) ? result.items : [];
+    shoppingLoaded = true;
+    renderShoppingList();
+  } catch (error) {
+    shoppingItems = [];
+    shoppingLoaded = true;
+    renderShoppingList();
+    showToast(error.message || "Unable to load the shopping list.");
+  }
+}
+
+// Creates a manual shopping-list item through the authenticated API.
+async function addShoppingItem(event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const state = FreshTrackStore.loadState();
-  const item = FreshTrackShopping.createShoppingItem(
-    form.elements.name.value,
-    shoppingUser.id,
-    FreshTrackStore.createId
-  );
+  const name = form.elements.name.value.trim();
 
-  if (!item) {
+  if (!name) {
     showToast("Enter a shopping item name.");
     return;
   }
 
-  state.shoppingItems = [...(state.shoppingItems || []), item];
-  FreshTrackStore.saveState(state);
-  form.reset();
-  showToast("Shopping item added.");
-  notifyDataChange();
+  try {
+    await FreshTrackApi.createShoppingItem(name);
+    form.reset();
+    showToast("Shopping item added.");
+    await loadShoppingItems();
+  } catch (error) {
+    showToast(error.message || "Unable to add the shopping item.");
+  }
 }
 
-// Toggles or deletes a private shopping item from delegated list events.
-function updateShoppingItem(event) {
+// Toggles or deletes a private shopping item through delegated list events.
+async function updateShoppingItem(event) {
   const control = event.target.closest("[data-shopping-action]");
   if (!control) return;
 
@@ -55,31 +76,29 @@ function updateShoppingItem(event) {
   if (action === "toggle" && event.type !== "change") return;
   if (action === "delete" && event.type !== "click") return;
 
-  const state = FreshTrackStore.loadState();
-  const items = state.shoppingItems || [];
-  const result = action === "toggle"
-    ? FreshTrackShopping.toggleShoppingItem(items, control.dataset.id, shoppingUser.id)
-    : FreshTrackShopping.deleteShoppingItem(items, control.dataset.id, shoppingUser.id);
-
-  if (!(result.updated || result.deleted)) {
-    showToast("This shopping item cannot be changed.");
-    return;
+  try {
+    if (action === "toggle") {
+      await FreshTrackApi.updateShoppingItem(control.dataset.id, control.checked);
+      showToast("Shopping item updated.");
+    } else {
+      await FreshTrackApi.deleteShoppingItem(control.dataset.id);
+      showToast("Shopping item deleted.");
+    }
+    await loadShoppingItems();
+  } catch (error) {
+    showToast(error.message || "Unable to change the shopping item.");
+    await loadShoppingItems();
   }
-
-  state.shoppingItems = result.items;
-  FreshTrackStore.saveState(state);
-  showToast(action === "toggle" ? "Shopping item updated." : "Shopping item deleted.");
-  notifyDataChange();
 }
 
-// Connects the US09 form and list controls to their handlers.
+// Connects the US09 form and list controls to their API handlers.
 function bindShoppingEvents() {
   if (!shoppingUser) return;
   renderShoppingList();
   document.querySelector("#shoppingForm").addEventListener("submit", addShoppingItem);
   document.querySelector("#shoppingList").addEventListener("change", updateShoppingItem);
   document.querySelector("#shoppingList").addEventListener("click", updateShoppingItem);
-  window.addEventListener("freshtrack:data-changed", renderShoppingList);
+  loadShoppingItems();
 }
 
 bindShoppingEvents();

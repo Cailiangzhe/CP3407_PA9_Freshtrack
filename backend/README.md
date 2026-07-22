@@ -63,7 +63,29 @@ A successful connection returns:
 }
 ```
 
-## 5. Run tests
+## 5. MySQL-backed API routes
+
+The authentication routes create the Flask session used by all private data endpoints.
+The browser never sends or chooses a user ID for pantry, shopping-list, or outcome records.
+
+```text
+GET    /api/foods
+POST   /api/foods
+PUT    /api/foods/<food_id>
+DELETE /api/foods/<food_id>
+
+GET    /api/shopping-items
+POST   /api/shopping-items
+PUT    /api/shopping-items/<item_id>
+DELETE /api/shopping-items/<item_id>
+
+GET    /api/food-outcomes
+POST   /api/food-outcomes
+```
+
+Recording a food outcome inserts the history record and removes the matching pantry food in one MySQL transaction.
+
+## 6. Run tests
 
 Run the JavaScript and mock-login tests:
 

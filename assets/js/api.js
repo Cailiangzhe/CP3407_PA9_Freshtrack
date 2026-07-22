@@ -31,20 +31,50 @@
       return body;
     }
 
-    // Sends JSON to an authentication endpoint.
-    function postAuthentication(path, data) {
+    // Sends JSON to an API endpoint with the requested HTTP method.
+    function sendJson(path, method, data) {
       return request(path, {
-        method: "POST",
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
     }
 
+    // Sends JSON to an authentication endpoint.
+    function postAuthentication(path, data) {
+      return sendJson(path, "POST", data);
+    }
+
     return {
+      createFood: (food) => sendJson("/api/foods", "POST", food),
+      createFoodOutcome: (foodId, outcome) => sendJson(
+        "/api/food-outcomes",
+        "POST",
+        { foodId, outcome }
+      ),
+      createShoppingItem: (name) => sendJson("/api/shopping-items", "POST", { name }),
+      deleteFood: (foodId) => request(`/api/foods/${encodeURIComponent(foodId)}`, { method: "DELETE" }),
+      deleteShoppingItem: (itemId) => request(
+        `/api/shopping-items/${encodeURIComponent(itemId)}`,
+        { method: "DELETE" }
+      ),
+      getFoods: () => request("/api/foods"),
+      getFoodOutcomes: () => request("/api/food-outcomes"),
+      getShoppingItems: () => request("/api/shopping-items"),
       getSession: () => request("/api/auth/session"),
       login: (email, password) => postAuthentication("/api/auth/login", { email, password }),
       logout: () => postAuthentication("/api/auth/logout", {}),
-      register: (name, email, password) => postAuthentication("/api/auth/register", { name, email, password })
+      register: (name, email, password) => postAuthentication("/api/auth/register", { name, email, password }),
+      updateFood: (foodId, food) => sendJson(
+        `/api/foods/${encodeURIComponent(foodId)}`,
+        "PUT",
+        food
+      ),
+      updateShoppingItem: (itemId, completed) => sendJson(
+        `/api/shopping-items/${encodeURIComponent(itemId)}`,
+        "PUT",
+        { completed }
+      )
     };
   }
 

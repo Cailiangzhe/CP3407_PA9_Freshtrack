@@ -36,8 +36,8 @@ const LOCAL_RECIPES = [
 
 // Renders local recipe suggestions matched to the current user's pantry food.
 function renderRecipeSuggestions() {
-  const state = FreshTrackStore.loadState();
-  const suggestions = FreshTrackRecipes.getRecipeSuggestions(state.foods, recipeUser.id, LOCAL_RECIPES).slice(0, 4);
+  const foods = window.FreshTrackPantryData?.getFoods() || [];
+  const suggestions = FreshTrackRecipes.getRecipeSuggestions(foods, recipeUser.id, LOCAL_RECIPES).slice(0, 4);
   const emptyState = document.querySelector("#recipeEmptyState");
 
   emptyState.hidden = suggestions.length > 0;

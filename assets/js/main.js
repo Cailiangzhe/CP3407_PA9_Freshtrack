@@ -21,7 +21,7 @@ function goToPage(path) {
   window.location.href = path;
 }
 
-// Notifies page modules that shared prototype data has changed.
+// Notifies page modules that shared application data has changed.
 function notifyDataChange() {
   window.dispatchEvent(new Event("freshtrack:data-changed"));
 }
@@ -32,7 +32,7 @@ function removeStoredPasswords(state) {
   return state;
 }
 
-// Stores only a safe user profile so existing pantry modules can migrate to APIs incrementally.
+// Stores only a safe user profile for modules that need the current user's identity.
 function syncPrototypeSession(user) {
   const state = removeStoredPasswords(FreshTrackStore.loadState());
   const safeUser = {

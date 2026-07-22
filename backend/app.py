@@ -7,13 +7,29 @@ from backend.auth_routes import create_auth_blueprint
 from backend.auth_service import AuthService
 from backend.config import load_config
 from backend.database import Database
+from backend.food_repository import MySQLFoodRepository
+from backend.food_routes import create_food_blueprint
+from backend.food_service import FoodService
+from backend.outcome_repository import MySQLOutcomeRepository
+from backend.outcome_routes import create_outcome_blueprint
+from backend.outcome_service import OutcomeService
+from backend.shopping_repository import MySQLShoppingRepository
+from backend.shopping_routes import create_shopping_blueprint
+from backend.shopping_service import ShoppingService
 from backend.user_repository import MySQLUserRepository
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
-def create_app(test_config=None, user_repository=None, database=None):
+def create_app(
+    test_config=None,
+    user_repository=None,
+    food_repository=None,
+    shopping_repository=None,
+    outcome_repository=None,
+    database=None,
+):
     """Create FreshTrack with replaceable database dependencies for automated tests."""
     load_dotenv(PROJECT_ROOT / ".env")
 
@@ -24,9 +40,22 @@ def create_app(test_config=None, user_repository=None, database=None):
 
     active_database = database or Database(app.config["DATABASE_URL"])
     active_repository = user_repository or MySQLUserRepository(active_database)
+    active_food_repository = food_repository or MySQLFoodRepository(active_database)
+    active_shopping_repository = shopping_repository or MySQLShoppingRepository(active_database)
+    active_outcome_repository = outcome_repository or MySQLOutcomeRepository(active_database)
     app.extensions["freshtrack_database"] = active_database
     app.extensions["freshtrack_user_repository"] = active_repository
+    app.extensions["freshtrack_food_repository"] = active_food_repository
+    app.extensions["freshtrack_shopping_repository"] = active_shopping_repository
+    app.extensions["freshtrack_outcome_repository"] = active_outcome_repository
     app.register_blueprint(create_auth_blueprint(AuthService(active_repository)))
+    app.register_blueprint(create_food_blueprint(FoodService(active_food_repository)))
+    app.register_blueprint(
+        create_shopping_blueprint(ShoppingService(active_shopping_repository))
+    )
+    app.register_blueprint(
+        create_outcome_blueprint(OutcomeService(active_outcome_repository))
+    )
 
     @app.get("/")
     def index():
@@ -41,4 +70,3 @@ def create_app(test_config=None, user_repository=None, database=None):
         return jsonify({"status": "ok", "database": "connected"})
 
     return app
-

@@ -1,5 +1,6 @@
-let pantryState = FreshTrackStore.loadState();
-const currentUser = requireLoggedInUser(pantryState);
+const currentUser = requireLoggedInUser(FreshTrackStore.loadState());
+let pantryFoods = [];
+let pantryLoaded = false;
 let editingFoodId = null;
 let pantryView = "all";
 
@@ -15,17 +16,23 @@ function getExpiryRisk(expiryDate) {
 
 // Filters the current user's foods and renders matching records in the pantry table.
 function renderFoods() {
-  pantryState = FreshTrackStore.loadState();
   const query = document.querySelector("#searchFood").value.trim().toLowerCase();
   const viewFoods = pantryView === "use-soon"
-    ? FreshTrackPantry.getUseSoonFoods(pantryState.foods, currentUser.id)
-    : FreshTrackPantry.getUserFoods(pantryState.foods, currentUser.id);
+    ? FreshTrackPantry.getUseSoonFoods(pantryFoods, currentUser.id)
+    : FreshTrackPantry.getUserFoods(pantryFoods, currentUser.id);
   const foods = FreshTrackPantry.searchFoods(
     viewFoods,
     query
   );
 
   const emptyState = document.querySelector("#emptyState");
+  if (!pantryLoaded) {
+    document.querySelector("#foodTableBody").innerHTML = "";
+    emptyState.textContent = "Loading pantry records...";
+    emptyState.hidden = false;
+    return;
+  }
+
   emptyState.hidden = foods.length > 0;
   if (query) {
     emptyState.textContent = "No pantry items match your search.";
@@ -57,6 +64,28 @@ function renderFoods() {
     `;
   }).join("");
 }
+
+// Loads the authenticated user's pantry records from the MySQL-backed API.
+async function loadFoods() {
+  try {
+    const result = await FreshTrackApi.getFoods();
+    pantryFoods = Array.isArray(result.foods) ? result.foods : [];
+    pantryLoaded = true;
+    renderFoods();
+    notifyDataChange();
+  } catch (error) {
+    pantryLoaded = true;
+    pantryFoods = [];
+    renderFoods();
+    showToast(error.message || "Unable to load pantry records.");
+  }
+}
+
+// Shares the current in-memory pantry with recipe and outcome modules.
+window.FreshTrackPantryData = {
+  getFoods: () => [...pantryFoods],
+  refresh: loadFoods
+};
 
 // Changes the active pantry view and refreshes the table with the selected records.
 function setPantryView(view) {
@@ -122,16 +151,6 @@ function applyPickedDate(event) {
   if (pickerInput.value) textInput.value = pickerInput.value;
 }
 
-// Builds a new or updated pantry record owned by the current user.
-function buildFoodRecord(data, existingFood) {
-  return FreshTrackPantry.buildFoodRecord(
-    data,
-    currentUser.id,
-    existingFood,
-    FreshTrackStore.createId
-  );
-}
-
 // Clears edit mode and restores the form to its add-food state.
 function resetFoodForm(form) {
   editingFoodId = null;
@@ -142,47 +161,40 @@ function resetFoodForm(form) {
   document.querySelector("#cancelEditBtn").hidden = true;
 }
 
-// Creates a new food record or updates the selected record for the current user.
-function saveFood(event) {
+// Creates or updates a pantry record through the authenticated MySQL API.
+async function saveFood(event) {
   event.preventDefault();
-  pantryState = FreshTrackStore.loadState();
   const form = event.currentTarget;
   const data = readFoodForm(form);
 
   if (!validateFoodDates(data)) return;
 
-  if (editingFoodId) {
-    const result = FreshTrackPantry.updateFoodRecord(
-      pantryState.foods,
-      editingFoodId,
-      currentUser.id,
-      data,
-      FreshTrackStore.createId
-    );
+  const saveButton = document.querySelector("#saveFoodBtn");
+  saveButton.disabled = true;
 
-    if (!result.updated) {
-      showToast("This pantry item cannot be edited.");
-      resetFoodForm(form);
-      return;
+  try {
+    if (editingFoodId) {
+      // US07: The server preserves record identity and verifies current-user ownership.
+      await FreshTrackApi.updateFood(editingFoodId, data);
+      showToast("Food item updated.");
+    } else {
+      // US04: Food records are stored in MySQL through the authenticated API.
+      await FreshTrackApi.createFood(data);
+      showToast("Food item added.");
     }
 
-    // US07: Edited records keep the same id and remain owned by the current user.
-    pantryState.foods = result.foods;
-    showToast("Food item updated.");
-  } else {
-    // US04: Food records capture the key fields from the Week 2 report.
-    pantryState.foods.push(buildFoodRecord(data));
-    showToast("Food item added.");
+    resetFoodForm(form);
+    await loadFoods();
+  } catch (error) {
+    showToast(error.message || "Unable to save the pantry item.");
+  } finally {
+    saveButton.disabled = false;
   }
-
-  FreshTrackStore.saveState(pantryState);
-  notifyDataChange();
-  resetFoodForm(form);
 }
 
 // Loads an existing current-user food record into the form for editing.
 function startEditingFood(foodId) {
-  const food = FreshTrackStore.getCurrentUserFoods(pantryState).find((item) => item.id === foodId);
+  const food = pantryFoods.find((item) => item.id === foodId && item.userId === currentUser.id);
   if (!food) {
     showToast("This pantry item cannot be edited.");
     return;
@@ -201,25 +213,23 @@ function startEditingFood(foodId) {
   form.name.focus();
 }
 
-// Deletes a current-user food record from localStorage.
-function deleteFood(foodId) {
-  pantryState = FreshTrackStore.loadState();
-  const food = FreshTrackStore.getCurrentUserFoods(pantryState).find((item) => item.id === foodId);
+// Deletes a current-user food record through the authenticated MySQL API.
+async function deleteFood(foodId) {
+  const food = pantryFoods.find((item) => item.id === foodId && item.userId === currentUser.id);
   if (!food) {
     showToast("This pantry item cannot be deleted.");
     return;
   }
 
-  // US07: Delete only removes records owned by the logged-in user.
-  pantryState.foods = FreshTrackPantry.deleteFoodRecord(
-    pantryState.foods,
-    foodId,
-    currentUser.id
-  ).foods;
-  FreshTrackStore.saveState(pantryState);
-  notifyDataChange();
-  if (editingFoodId === foodId) resetFoodForm(document.querySelector("#foodForm"));
-  showToast("Food item deleted.");
+  try {
+    // US07: The server refuses to delete records owned by a different user.
+    await FreshTrackApi.deleteFood(foodId);
+    if (editingFoodId === foodId) resetFoodForm(document.querySelector("#foodForm"));
+    showToast("Food item deleted.");
+    await loadFoods();
+  } catch (error) {
+    showToast(error.message || "Unable to delete the pantry item.");
+  }
 }
 
 // Routes table action button clicks to edit or delete handlers.
@@ -262,6 +272,7 @@ function bindPantryEvents() {
     picker.addEventListener("change", applyPickedDate);
   });
   window.addEventListener("freshtrack:data-changed", renderFoods);
+  loadFoods();
 }
 
 bindPantryEvents();

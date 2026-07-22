@@ -30,6 +30,24 @@ class MySQLUserRepository:
         except SQLAlchemyError as error:
             raise RepositoryError("User lookup failed.") from error
 
+    def find_by_id(self, user_id):
+        """Return one user by ID so an authenticated Flask session can restore its profile."""
+        statement = text(
+            """
+            SELECT id, name, email, password_hash, role
+            FROM users
+            WHERE id = :user_id
+            LIMIT 1
+            """
+        )
+
+        try:
+            with self.database.connect() as connection:
+                row = connection.execute(statement, {"user_id": user_id}).mappings().first()
+                return dict(row) if row else None
+        except SQLAlchemyError as error:
+            raise RepositoryError("User session lookup failed.") from error
+
     def create(self, user):
         """Insert a new user and return a safe copy of the stored account."""
         statement = text(
@@ -46,4 +64,3 @@ class MySQLUserRepository:
             raise RepositoryError("User creation failed.") from error
 
         return {key: user[key] for key in ("id", "name", "email", "role")}
-

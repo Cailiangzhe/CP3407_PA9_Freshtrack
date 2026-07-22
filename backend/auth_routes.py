@@ -54,7 +54,18 @@ def create_auth_blueprint(auth_service):
     @blueprint.get("/session")
     def current_session():
         user_id = session.get("user_id")
-        return jsonify({"authenticated": bool(user_id), "userId": user_id})
+        if not user_id:
+            return jsonify({"authenticated": False, "user": None})
+
+        try:
+            user = auth_service.get_user(user_id)
+        except ServiceUnavailableError as error:
+            return jsonify({"authenticated": False, "message": str(error)}), 503
+
+        if not user:
+            session.clear()
+            return jsonify({"authenticated": False, "user": None})
+
+        return jsonify({"authenticated": True, "user": user})
 
     return blueprint
-

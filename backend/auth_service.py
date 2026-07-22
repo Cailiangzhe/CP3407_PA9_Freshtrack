@@ -71,3 +71,14 @@ class AuthService:
 
         return {key: user[key] for key in ("id", "name", "email", "role")}
 
+    def get_user(self, user_id):
+        """Restore safe user details for an existing authenticated session."""
+        try:
+            user = self.user_repository.find_by_id(user_id)
+        except RepositoryError as error:
+            raise ServiceUnavailableError("Unable to verify the session right now.") from error
+
+        if not user:
+            return None
+
+        return {key: user[key] for key in ("id", "name", "email", "role")}

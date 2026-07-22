@@ -231,11 +231,15 @@ function handleFoodTableAction(event) {
   if (button.dataset.action === "delete") deleteFood(button.dataset.id);
 }
 
-// Ends the current session and returns the user to the login page.
-function logoutUser() {
-  pantryState = FreshTrackStore.loadState();
-  pantryState.sessionUserId = null;
-  FreshTrackStore.saveState(pantryState);
+// Ends the Flask session, clears the transitional profile, and returns to login.
+async function logoutUser() {
+  try {
+    await FreshTrackApi.logout();
+  } catch {
+    // Local private state is still hidden when the server is temporarily unavailable.
+  }
+
+  clearPrototypeSession();
   goToPage("index.html");
 }
 

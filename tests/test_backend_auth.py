@@ -109,6 +109,25 @@ class BackendAuthenticationTests(unittest.TestCase):
         with self.client.session_transaction() as active_session:
             self.assertNotIn("user_id", active_session)
 
+    def test_session_returns_the_safe_authenticated_user(self):
+        self.repository.find_by_id.return_value = {
+            "id": "user_mia",
+            "name": "Mia",
+            "email": "mia@example.com",
+            "password_hash": "not-returned",
+            "role": "user",
+        }
+        with self.client.session_transaction() as active_session:
+            active_session["user_id"] = "user_mia"
+
+        response = self.client.get("/api/auth/session")
+
+        body = response.get_json()
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(body["authenticated"])
+        self.assertEqual(body["user"]["id"], "user_mia")
+        self.assertNotIn("password_hash", body["user"])
+
     def test_health_reports_the_injected_database_status(self):
         response = self.client.get("/api/health")
 
@@ -118,4 +137,3 @@ class BackendAuthenticationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

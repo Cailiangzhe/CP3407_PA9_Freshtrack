@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTrack - Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="dashboard" hidden>
+  <main class="app-shell">
+    <!-- Private dashboard: main.js confirms the Flask session before revealing this page. -->
+    <section class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">FreshTrack overview</p>
+          <h1 id="dashboardTitle">Dashboard</h1>
+        </div>
+        <nav class="header-actions" aria-label="Application navigation">
+          <a class="ghost-button nav-link" href="pantry.html">Pantry</a>
+          <button class="ghost-button" id="dashboardLogoutBtn" type="button">Logout</button>
+        </nav>
+      </header>
+
+      <!-- US12 summary figures are calculated from the current user's API data. -->
+      <section class="dashboard-summary-grid" aria-label="Pantry summary">
+        <article class="metric-card">
+          <p>Total Pantry Items</p>
+          <strong id="totalItemsMetric">0</strong>
+        </article>
+        <article class="metric-card attention">
+          <p>Use Soon</p>
+          <strong id="useSoonMetric">0</strong>
+        </article>
+        <article class="metric-card urgent">
+          <p>Expired</p>
+          <strong id="expiredMetric">0</strong>
+        </article>
+        <article class="metric-card waste">
+          <p>Waste Outcomes</p>
+          <strong id="wasteMetric">0</strong>
+        </article>
+      </section>
+
+      <div class="dashboard-detail-grid">
+        <!-- Near-expiry records cover today through the next seven days. -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Near-Expiry Items</h2>
+              <p>Food expiring within the next seven days.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Food</th>
+                  <th>Expires</th>
+                  <th>Days Left</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="nearExpiryTableBody"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="nearExpiryEmptyState">Loading near-expiry items...</p>
+        </section>
+
+        <!-- Outcome totals provide the simple waste summary requested by US12. -->
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Food Outcome Summary</h2>
+              <p>Recorded outcomes for your pantry food.</p>
+            </div>
+          </div>
+          <dl class="outcome-summary-list">
+            <div>
+              <dt>Eaten</dt>
+              <dd id="eatenOutcomeCount">0</dd>
+            </div>
+            <div>
+              <dt>Expired</dt>
+              <dd id="expiredOutcomeCount">0</dd>
+            </div>
+            <div>
+              <dt>Discarded</dt>
+              <dd id="discardedOutcomeCount">0</dd>
+            </div>
+            <div>
+              <dt>Donated</dt>
+              <dd id="donatedOutcomeCount">0</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pantry-utils.js"></script>
+  <script src="assets/js/dashboard-utils.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

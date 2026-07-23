@@ -80,15 +80,29 @@ async function validateProtectedSession() {
     if (!result.authenticated || !result.user) {
       clearPrototypeSession();
       goToPage("index.html");
-      return;
+      return null;
     }
 
-    syncPrototypeSession(result.user);
+    const user = syncPrototypeSession(result.user);
     document.body.hidden = false;
+    return user;
   } catch {
     clearPrototypeSession();
     goToPage("index.html");
+    return null;
   }
+}
+
+// Ends the server session and returns any protected page to the login screen.
+async function logoutAndReturnToLogin() {
+  try {
+    await FreshTrackApi.logout();
+  } catch {
+    // The local identity is still cleared when the server is temporarily unavailable.
+  }
+
+  clearPrototypeSession();
+  goToPage("index.html");
 }
 
 // Redirects an authenticated server session away from the login page.
@@ -111,4 +125,7 @@ async function redirectLoggedInUser() {
 const cleanedPrototypeState = removeStoredPasswords(FreshTrackStore.loadState());
 FreshTrackStore.saveState(cleanedPrototypeState);
 
-if (getPageName() === "pantry") validateProtectedSession();
+const protectedPages = ["pantry", "dashboard"];
+window.FreshTrackSessionReady = protectedPages.includes(getPageName())
+  ? validateProtectedSession()
+  : Promise.resolve(null);

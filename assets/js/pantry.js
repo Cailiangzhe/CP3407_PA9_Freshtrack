@@ -243,14 +243,7 @@ function handleFoodTableAction(event) {
 
 // Ends the Flask session, clears the transitional profile, and returns to login.
 async function logoutUser() {
-  try {
-    await FreshTrackApi.logout();
-  } catch {
-    // Local private state is still hidden when the server is temporarily unavailable.
-  }
-
-  clearPrototypeSession();
-  goToPage("index.html");
+  await logoutAndReturnToLogin();
 }
 
 // Connects the pantry form, search field, and logout button to their event handlers.

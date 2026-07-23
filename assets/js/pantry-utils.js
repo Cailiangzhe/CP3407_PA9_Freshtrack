@@ -29,6 +29,18 @@
       && date.getUTCDate() === day;
   }
 
+  // Returns whole calendar days until expiry, or null for an invalid date.
+  function getDaysUntilExpiry(expiryDate, referenceDate = new Date()) {
+    if (!isValidDateString(expiryDate)) return null;
+
+    const todayDayNumber = Date.UTC(
+      referenceDate.getFullYear(),
+      referenceDate.getMonth(),
+      referenceDate.getDate()
+    ) / MILLISECONDS_PER_DAY;
+    return toUtcDayNumber(expiryDate) - todayDayNumber;
+  }
+
   // Validates all fields required to create or update a pantry record.
   function validateFoodData(data) {
     if (!data || !String(data.name || "").trim() || !String(data.category || "").trim()) {
@@ -56,16 +68,8 @@
 
   // Calculates the expiry-risk label from an expiry date and a reference date.
   function getExpiryRisk(expiryDate, referenceDate = new Date()) {
-    if (!isValidDateString(expiryDate)) {
-      return { label: "Unknown", className: "unknown" };
-    }
-
-    const todayDayNumber = Date.UTC(
-      referenceDate.getFullYear(),
-      referenceDate.getMonth(),
-      referenceDate.getDate()
-    ) / MILLISECONDS_PER_DAY;
-    const daysUntilExpiry = toUtcDayNumber(expiryDate) - todayDayNumber;
+    const daysUntilExpiry = getDaysUntilExpiry(expiryDate, referenceDate);
+    if (daysUntilExpiry === null) return { label: "Unknown", className: "unknown" };
 
     if (daysUntilExpiry < 0) return { label: "Expired", className: "expired" };
     if (daysUntilExpiry <= 3) return { label: "High", className: "high" };
@@ -81,20 +85,15 @@
 
   // Returns current-user food expiring from today through the next seven days.
   function getUseSoonFoods(foods, userId, referenceDate = new Date()) {
-    const todayDayNumber = Date.UTC(
-      referenceDate.getFullYear(),
-      referenceDate.getMonth(),
-      referenceDate.getDate()
-    ) / MILLISECONDS_PER_DAY;
-
     return getUserFoods(foods, userId)
       .filter((food) => isValidDateString(food.expiryDate))
       .filter((food) => {
-        const daysUntilExpiry = toUtcDayNumber(food.expiryDate) - todayDayNumber;
+        const daysUntilExpiry = getDaysUntilExpiry(food.expiryDate, referenceDate);
         return daysUntilExpiry >= 0 && daysUntilExpiry <= 7;
       })
       .sort((firstFood, secondFood) => {
-        return toUtcDayNumber(firstFood.expiryDate) - toUtcDayNumber(secondFood.expiryDate);
+        return getDaysUntilExpiry(firstFood.expiryDate, referenceDate)
+          - getDaysUntilExpiry(secondFood.expiryDate, referenceDate);
       });
   }
 
@@ -144,6 +143,7 @@
   return {
     buildFoodRecord,
     deleteFoodRecord,
+    getDaysUntilExpiry,
     getExpiryRisk,
     getUseSoonFoods,
     getUserFoods,

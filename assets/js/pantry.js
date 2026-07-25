@@ -84,6 +84,7 @@ async function loadFoods() {
 // Shares the current in-memory pantry with recipe and outcome modules.
 window.FreshTrackPantryData = {
   getFoods: () => [...pantryFoods],
+  isLoaded: () => pantryLoaded,
   refresh: loadFoods
 };
 

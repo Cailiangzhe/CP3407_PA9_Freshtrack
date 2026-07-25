@@ -136,6 +136,18 @@
         </form>
         <ul class="shopping-list" id="shoppingList"></ul>
         <p class="empty-state" id="shoppingEmptyState">No shopping items yet.</p>
+
+        <!-- US13: Suggestions combine low-stock food and missing recipe ingredients. -->
+        <section class="smart-shopping-block" aria-labelledby="smartShoppingTitle">
+          <div class="smart-shopping-heading">
+            <div>
+              <h3 id="smartShoppingTitle">Smart Suggestions</h3>
+              <p>Based on low-stock pantry food and ingredients missing from matched recipes.</p>
+            </div>
+          </div>
+          <ul class="smart-suggestion-list" id="smartSuggestionList"></ul>
+          <p class="empty-state" id="smartSuggestionEmptyState">Loading smart suggestions...</p>
+        </section>
       </section>
 
       <!-- US10: Simple recipe suggestions use a small local recipe collection. -->
@@ -199,10 +211,12 @@
   <script src="assets/js/pantry-utils.js"></script>
   <script src="assets/js/shopping-utils.js"></script>
   <script src="assets/js/recipe-utils.js"></script>
+  <script src="assets/js/smart-shopping-utils.js"></script>
   <script src="assets/js/outcome-utils.js"></script>
   <script src="assets/js/pantry.js"></script>
   <script src="assets/js/shopping.js"></script>
   <script src="assets/js/recipes.js"></script>
   <script src="assets/js/outcomes.js"></script>
+  <script src="assets/js/smart-shopping.js"></script>
 </body>
 </html>

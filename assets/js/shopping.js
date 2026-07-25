@@ -2,6 +2,18 @@ const shoppingUser = FreshTrackStore.getCurrentUser(FreshTrackStore.loadState())
 let shoppingItems = [];
 let shoppingLoaded = false;
 
+// Shares current shopping data with the US13 suggestion module.
+window.FreshTrackShoppingData = {
+  getItems: () => [...shoppingItems],
+  isLoaded: () => shoppingLoaded,
+  refresh: loadShoppingItems
+};
+
+// Notifies dependent views whenever the MySQL shopping list has refreshed.
+function notifyShoppingChange() {
+  window.dispatchEvent(new Event("freshtrack:shopping-changed"));
+}
+
 // Renders the shopping list returned by the authenticated MySQL API.
 function renderShoppingList() {
   const emptyState = document.querySelector("#shoppingEmptyState");
@@ -38,10 +50,12 @@ async function loadShoppingItems() {
     shoppingItems = Array.isArray(result.items) ? result.items : [];
     shoppingLoaded = true;
     renderShoppingList();
+    notifyShoppingChange();
   } catch (error) {
     shoppingItems = [];
     shoppingLoaded = true;
     renderShoppingList();
+    notifyShoppingChange();
     showToast(error.message || "Unable to load the shopping list.");
   }
 }

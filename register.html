@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTrack - Register</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="register">
+  <main class="app-shell">
+    <!-- FreshTrack introduction stays consistent across authentication pages. -->
+    <section class="hero-panel">
+      <p class="eyebrow">Smart pantry management</p>
+      <h1>FreshTrack</h1>
+      <p>
+        Create a private account to manage pantry food, shopping plans, recipes,
+        expiry risks, and food outcomes.
+      </p>
+    </section>
+
+    <!-- Registration is isolated from login while reusing the same API module. -->
+    <section class="auth-card" aria-labelledby="registerHeading">
+      <nav class="tabs" aria-label="Authentication pages">
+        <a class="tab" href="index.html">Login</a>
+        <a class="tab active" href="register.html" aria-current="page">Register</a>
+      </nav>
+
+      <h2 id="registerHeading">Create your account</h2>
+      <form class="form" id="registerForm">
+        <label>
+          Name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <button class="primary-button" type="submit">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Short feedback message for registration and validation actions. -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

@@ -136,9 +136,12 @@ select {
 }
 
 .tab {
+  display: block;
   background: var(--surface-soft);
   color: var(--muted);
   padding: 11px;
+  text-align: center;
+  text-decoration: none;
 }
 
 .tab.active {

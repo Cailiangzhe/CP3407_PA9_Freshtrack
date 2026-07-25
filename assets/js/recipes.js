@@ -34,10 +34,17 @@ const LOCAL_RECIPES = [
   }
 ];
 
+// Shares the same local recipe catalogue with the US13 shopping suggestions.
+window.FreshTrackRecipeData = LOCAL_RECIPES;
+
 // Renders local recipe suggestions matched to the current user's pantry food.
 function renderRecipeSuggestions() {
   const foods = window.FreshTrackPantryData?.getFoods() || [];
-  const suggestions = FreshTrackRecipes.getRecipeSuggestions(foods, recipeUser.id, LOCAL_RECIPES).slice(0, 4);
+  const suggestions = FreshTrackRecipes.getRecipeSuggestions(
+    foods,
+    recipeUser.id,
+    window.FreshTrackRecipeData
+  ).slice(0, 4);
   const emptyState = document.querySelector("#recipeEmptyState");
 
   emptyState.hidden = suggestions.length > 0;

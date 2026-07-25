@@ -475,6 +475,70 @@ select:focus {
   text-decoration: line-through;
 }
 
+.smart-shopping-block {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.smart-shopping-heading h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.smart-shopping-heading p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+}
+
+.smart-suggestion-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.smart-suggestion-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.smart-suggestion-copy {
+  min-width: 0;
+}
+
+.smart-suggestion-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.smart-suggestion-copy p {
+  margin: 5px 0 0;
+  font-size: 0.86rem;
+}
+
+.suggestion-badge {
+  border-radius: 999px;
+  padding: 4px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.suggestion-low-stock {
+  background: #fff1c7;
+  color: #704800;
+}
+
+.suggestion-recipe {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -721,6 +785,14 @@ th {
     font-size: 0.68rem;
   }
 
+  .smart-suggestion-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .smart-suggestion-item .table-button {
+    align-self: start;
+  }
   .outcome-form .primary-button {
     grid-column: auto;
   }

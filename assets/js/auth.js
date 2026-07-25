@@ -1,12 +1,3 @@
-// Switches the authentication panel between the login and registration forms.
-function setAuthMode(mode) {
-  const isLogin = mode === "login";
-  document.querySelector("#loginTab").classList.toggle("active", isLogin);
-  document.querySelector("#registerTab").classList.toggle("active", !isLogin);
-  document.querySelector("#loginForm").hidden = !isLogin;
-  document.querySelector("#registerForm").hidden = isLogin;
-}
-
 // Converts all fields in a form into a plain JavaScript object.
 function readForm(form) {
   return Object.fromEntries(new FormData(form).entries());
@@ -51,13 +42,14 @@ async function loginUser(event) {
   }
 }
 
-// Connects the authentication tabs and forms to their click and submit handlers.
+// Connects only the form that belongs to the current authentication page.
 function bindAuthEvents() {
   redirectLoggedInUser();
-  document.querySelector("#loginTab").addEventListener("click", () => setAuthMode("login"));
-  document.querySelector("#registerTab").addEventListener("click", () => setAuthMode("register"));
-  document.querySelector("#registerForm").addEventListener("submit", registerUser);
-  document.querySelector("#loginForm").addEventListener("submit", loginUser);
+
+  const loginForm = document.querySelector("#loginForm");
+  const registerForm = document.querySelector("#registerForm");
+  if (loginForm) loginForm.addEventListener("submit", loginUser);
+  if (registerForm) registerForm.addEventListener("submit", registerUser);
 }
 
 bindAuthEvents();

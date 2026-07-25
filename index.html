@@ -6,7 +6,7 @@
   <title>FreshTrack - Login</title>
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body data-page="auth">
+<body data-page="login">
   <main class="app-shell">
     <!-- FreshTrack introduction for users arriving at the login page. -->
     <section class="hero-panel">
@@ -18,13 +18,14 @@
       </p>
     </section>
 
-    <!-- Authentication panel for account registration and login. -->
-    <section class="auth-card" id="authPanel">
-      <div class="tabs" role="tablist" aria-label="Authentication mode">
-        <button class="tab active" id="loginTab" type="button">Login</button>
-        <button class="tab" id="registerTab" type="button">Register</button>
-      </div>
+    <!-- Login has its own page while sharing the common authentication script. -->
+    <section class="auth-card" aria-labelledby="loginHeading">
+      <nav class="tabs" aria-label="Authentication pages">
+        <a class="tab active" href="index.html" aria-current="page">Login</a>
+        <a class="tab" href="register.html">Register</a>
+      </nav>
 
+      <h2 id="loginHeading">Welcome back</h2>
       <form class="form" id="loginForm">
         <label>
           Email
@@ -36,26 +37,10 @@
         </label>
         <button class="primary-button" type="submit">Login</button>
       </form>
-
-      <form class="form" id="registerForm" hidden>
-        <label>
-          Name
-          <input name="name" type="text" autocomplete="name" required>
-        </label>
-        <label>
-          Email
-          <input name="email" type="email" autocomplete="email" required>
-        </label>
-        <label>
-          Password
-          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
-        </label>
-        <button class="primary-button" type="submit">Create account</button>
-      </form>
     </section>
   </main>
 
-  <!-- Short feedback message for login, registration, and validation actions. -->
+  <!-- Short feedback message for login and validation actions. -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/api.js"></script>

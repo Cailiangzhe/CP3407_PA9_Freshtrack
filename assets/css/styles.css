@@ -873,3 +873,1182 @@ th {
     grid-column: auto;
   }
 }
+
+
+/*
+ * Refined visual system for the FreshTrack application.
+ * The authentication photo is by tommao wang on Unsplash.
+ */
+
+:root {
+  --bg: #f2f4ef;
+  --surface: #ffffff;
+  --surface-soft: #f6f8f4;
+  --surface-strong: #e8eee7;
+  --text: #17231c;
+  --muted: #627067;
+  --line: #d9e0d8;
+  --green: #337553;
+  --green-dark: #183f31;
+  --green-bright: #438f66;
+  --amber: #c47a10;
+  --red: #bd3d35;
+  --blue: #4a668d;
+  --shadow: 0 8px 24px rgba(29, 52, 39, 0.08);
+  --shadow-raised: 0 18px 42px rgba(24, 63, 49, 0.14);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.45;
+}
+
+button,
+input,
+select,
+a {
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(67, 143, 102, 0.25);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--green);
+}
+
+.app-shell {
+  width: min(1320px, calc(100% - 40px));
+  padding: 24px 0 40px;
+}
+
+.workspace {
+  gap: 20px;
+}
+
+.workspace-header {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  min-height: 84px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green-dark);
+  color: #ffffff;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-raised);
+}
+
+.workspace-header .eyebrow {
+  color: #bcd6c8;
+}
+
+.workspace-header h1,
+.workspace-header h2 {
+  color: #ffffff;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.header-actions {
+  align-items: center;
+}
+
+.workspace-header .ghost-button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.workspace-header .ghost-button:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.panel,
+.auth-card {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel-header {
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.panel-header h2 {
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.panel-header p {
+  max-width: 680px;
+  margin: 6px 0 0;
+  font-size: 0.93rem;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 0.73rem;
+}
+
+label {
+  color: #526158;
+  font-size: 0.86rem;
+}
+
+input,
+select {
+  min-height: 46px;
+  border-color: #cfd8cf;
+  border-radius: 6px;
+  background: #fcfdfb;
+  padding: 11px 13px;
+}
+
+input:hover,
+select:hover {
+  border-color: #9eafa2;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green-bright);
+  background: #ffffff;
+  outline: 3px solid rgba(67, 143, 102, 0.14);
+}
+
+input::placeholder {
+  color: #8b978f;
+}
+
+.primary-button,
+.ghost-button,
+.table-button,
+.tab,
+.view-toggle-button {
+  border-radius: 6px;
+}
+
+.primary-button {
+  min-height: 44px;
+  background: var(--green);
+  box-shadow: 0 5px 12px rgba(51, 117, 83, 0.18);
+  padding: 11px 18px;
+}
+
+.primary-button:hover {
+  background: var(--green-dark);
+  box-shadow: 0 7px 16px rgba(24, 63, 49, 0.22);
+  transform: translateY(-1px);
+}
+
+.primary-button:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.ghost-button {
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.ghost-button:hover {
+  border-color: #a9b8ac;
+  background: var(--surface-strong);
+}
+
+.food-form {
+  gap: 16px;
+}
+
+.food-form .form-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.date-picker-button {
+  min-width: 64px;
+  border-color: #cfd8cf;
+  background: var(--surface-strong);
+  color: var(--green-dark);
+}
+
+.date-picker-button:hover {
+  background: #dce8df;
+}
+
+.view-toggle {
+  border-color: var(--line);
+  border-radius: 8px;
+  background: #edf1eb;
+}
+
+.view-toggle-button {
+  color: #607067;
+}
+
+.view-toggle-button.active {
+  background: #ffffff;
+  color: var(--green-dark);
+  box-shadow: 0 2px 7px rgba(28, 52, 38, 0.12);
+}
+
+.pantry-controls {
+  width: min(100%, 330px);
+}
+
+.search-input {
+  background: var(--surface-soft);
+}
+
+.risk-legend {
+  gap: 8px 12px;
+  margin-top: 16px;
+  border-left: 3px solid #aab8ad;
+  background: var(--surface-soft);
+  padding: 10px 12px;
+}
+
+.risk-badge,
+.suggestion-badge {
+  border-radius: 5px;
+}
+
+.risk-expired {
+  background: #e7e9ec;
+  color: #404751;
+}
+
+.risk-high {
+  background: #fce7e5;
+  color: #a52e28;
+}
+
+.risk-medium,
+.suggestion-low-stock {
+  background: #fff0c9;
+  color: #805000;
+}
+
+.risk-low {
+  background: #dcefe2;
+  color: #1e603e;
+}
+
+.suggestion-recipe {
+  background: #e3eaf4;
+  color: #385579;
+}
+
+.table-wrap {
+  overflow: hidden auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  border-color: #e2e7e1;
+  padding: 13px 12px;
+}
+
+th {
+  background: #f1f4ef;
+  color: #59675e;
+  font-size: 0.75rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover td {
+  background: #fafbf9;
+}
+
+.table-button {
+  min-height: 34px;
+  border-color: #cbd6cd;
+  background: #ffffff;
+  color: var(--green-dark);
+}
+
+.table-button:hover {
+  border-color: var(--green);
+  background: #f0f6f2;
+}
+
+.table-button.danger {
+  border-color: #f0c4c1;
+  background: #fff6f5;
+  color: #a52e28;
+}
+
+.table-button.danger:hover {
+  border-color: #d9837d;
+  background: #fce7e5;
+}
+
+.empty-state {
+  border-color: #cbd5cc;
+  background: #f8faf7;
+  color: #718077;
+}
+
+.shopping-list,
+.smart-suggestion-list {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.shopping-item,
+.smart-suggestion-item {
+  padding: 13px 14px;
+}
+
+.shopping-item:last-child,
+.smart-suggestion-item:last-child {
+  border-bottom: 0;
+}
+
+.shopping-item:hover,
+.smart-suggestion-item:hover {
+  background: #fafbf9;
+}
+
+.smart-shopping-block {
+  border-top-color: var(--line);
+}
+
+.smart-shopping-heading h3 {
+  color: var(--text);
+}
+
+.recipe-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recipe-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 18px 18px;
+  box-shadow: 0 6px 18px rgba(30, 52, 39, 0.07);
+}
+
+.recipe-card::before {
+  display: block;
+  height: 108px;
+  margin: 0 -18px 16px;
+  background-color: #dbe6dc;
+  background-image: url("../images/fresh-pantry.jpg");
+  background-position: center 55%;
+  background-size: cover;
+  content: "";
+}
+
+.recipe-card:nth-child(2)::before {
+  background-position: 30% 28%;
+}
+
+.recipe-card:nth-child(3)::before {
+  background-position: 74% 62%;
+}
+
+.recipe-card:nth-child(4)::before {
+  background-position: 48% 88%;
+}
+
+.recipe-card h3 {
+  color: var(--green-dark);
+  font-size: 1.08rem;
+}
+
+.recipe-card p {
+  color: var(--muted);
+}
+
+.recipe-card strong {
+  color: var(--text);
+}
+
+.dashboard-summary-grid {
+  gap: 16px;
+}
+
+.metric-card {
+  min-height: 132px;
+  border: 1px solid #cfe1d4;
+  border-top: 0;
+  background: #e9f3ec;
+  box-shadow: none;
+  padding: 20px;
+}
+
+.metric-card.attention {
+  border-color: #ead7ad;
+  background: #fff6df;
+}
+
+.metric-card.urgent {
+  border-color: #edcbc8;
+  background: #fff0ee;
+}
+
+.metric-card.waste {
+  border-color: #cfd9e7;
+  background: #edf2f8;
+}
+
+.metric-card p {
+  min-height: 0;
+  color: #536259;
+  font-size: 0.75rem;
+}
+
+.metric-card strong {
+  margin-top: 16px;
+  color: var(--green-dark);
+  font-size: 2.25rem;
+}
+
+.metric-card.attention strong {
+  color: #8b5707;
+}
+
+.metric-card.urgent strong {
+  color: #a52e28;
+}
+
+.metric-card.waste strong {
+  color: #385579;
+}
+
+.outcome-summary-list > div {
+  padding: 13px 0;
+}
+
+.outcome-summary-list dd {
+  color: var(--green-dark);
+}
+
+.toast {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #17231c;
+  box-shadow: var(--shadow-raised);
+}
+
+body[data-page="login"],
+body[data-page="register"] {
+  background: #edf1ea;
+}
+
+body[data-page="login"] .app-shell,
+body[data-page="register"] .app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(390px, 0.9fr);
+  align-items: stretch;
+  min-height: 100vh;
+  padding: 32px 0;
+}
+
+body[data-page="login"] .hero-panel,
+body[data-page="register"] .hero-panel {
+  display: flex;
+  min-height: 640px;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 8px 0 0 8px;
+  background-color: rgba(15, 48, 35, 0.78);
+  background-image: url("../images/fresh-pantry.jpg");
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: multiply;
+  padding: 48px;
+  box-shadow: var(--shadow-raised);
+}
+
+body[data-page="login"] .hero-panel h1,
+body[data-page="register"] .hero-panel h1 {
+  max-width: 580px;
+  font-size: 4rem;
+  line-height: 1;
+}
+
+body[data-page="login"] .hero-panel p,
+body[data-page="register"] .hero-panel p {
+  max-width: 500px;
+  margin-bottom: 0;
+  color: #e3eee7;
+  font-size: 1.05rem;
+}
+
+body[data-page="login"] .hero-panel .eyebrow,
+body[data-page="register"] .hero-panel .eyebrow {
+  color: #cae1d3;
+}
+
+body[data-page="login"] .auth-card,
+body[data-page="register"] .auth-card {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 640px;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  padding: 54px;
+  box-shadow: var(--shadow-raised);
+}
+
+body[data-page="login"] .auth-card h2,
+body[data-page="register"] .auth-card h2 {
+  margin: 6px 0 24px;
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.tabs {
+  align-self: start;
+  width: min(100%, 280px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #edf1eb;
+  padding: 4px;
+}
+
+.tab {
+  background: transparent;
+  color: var(--muted);
+}
+
+.tab.active {
+  background: #ffffff;
+  color: var(--green-dark);
+  box-shadow: 0 2px 7px rgba(28, 52, 38, 0.12);
+}
+
+.auth-card .form {
+  gap: 18px;
+}
+
+.auth-card .primary-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 840px) {
+  .workspace-header {
+    position: static;
+  }
+
+  body[data-page="login"] .app-shell,
+  body[data-page="register"] .app-shell {
+    grid-template-columns: 1fr;
+    padding: 20px 0;
+  }
+
+  body[data-page="login"] .hero-panel,
+  body[data-page="register"] .hero-panel {
+    min-height: 310px;
+    border-radius: 8px 8px 0 0;
+    background-position: center 58%;
+    padding: 32px;
+  }
+
+  body[data-page="login"] .hero-panel h1,
+  body[data-page="register"] .hero-panel h1 {
+    font-size: 3.25rem;
+  }
+
+  body[data-page="login"] .auth-card,
+  body[data-page="register"] .auth-card {
+    min-height: 0;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0 0 8px 8px;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1320px);
+    padding: 10px 0 24px;
+  }
+
+  .workspace {
+    gap: 12px;
+  }
+
+  .workspace-header {
+    min-height: 0;
+    padding: 17px;
+  }
+
+  .workspace-header h1,
+  .workspace-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .header-actions .ghost-button {
+    width: 100%;
+    padding: 9px 8px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .panel-header {
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+  }
+
+  .panel-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .food-form .form-actions {
+    justify-content: stretch;
+  }
+
+  .food-form .form-actions button {
+    flex: 1 1 100%;
+  }
+
+  .risk-legend {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-card::before {
+    height: 136px;
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric-card {
+    min-height: 116px;
+    padding: 16px;
+  }
+
+  .metric-card p {
+    min-height: 2.7em;
+    font-size: 0.68rem;
+  }
+
+  .metric-card strong {
+    margin-top: 8px;
+    font-size: 1.8rem;
+  }
+
+  .table-wrap:has(.responsive-table) {
+    border: 0;
+    background: transparent;
+  }
+
+  .responsive-table tr {
+    border-radius: 8px;
+    box-shadow: 0 5px 14px rgba(30, 52, 39, 0.06);
+  }
+
+  .responsive-table td {
+    padding: 11px 13px;
+  }
+
+  body[data-page="login"] .app-shell,
+  body[data-page="register"] .app-shell {
+    width: min(100% - 20px, 1320px);
+    padding: 10px 0;
+  }
+
+  body[data-page="login"] .hero-panel,
+  body[data-page="register"] .hero-panel {
+    min-height: 250px;
+    padding: 24px;
+  }
+
+  body[data-page="login"] .hero-panel h1,
+  body[data-page="register"] .hero-panel h1 {
+    font-size: 2.75rem;
+  }
+
+  body[data-page="login"] .hero-panel p,
+  body[data-page="register"] .hero-panel p {
+    font-size: 0.95rem;
+  }
+
+  body[data-page="login"] .auth-card,
+  body[data-page="register"] .auth-card {
+    padding: 28px 20px;
+  }
+
+  body[data-page="login"] .auth-card h2,
+  body[data-page="register"] .auth-card h2 {
+    font-size: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .header-actions {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+}
+
+
+/* Application workspace layout for signed-in pages. */
+
+body[data-page="pantry"],
+body[data-page="dashboard"],
+body[data-page="admin"] {
+  background: #edf0eb;
+}
+
+body[data-page="pantry"] .workspace > .panel,
+body[data-page="admin"] .workspace > .panel,
+body[data-page="dashboard"] .dashboard-detail-grid > .panel {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-left: 4px solid var(--green);
+  box-shadow: 0 8px 24px rgba(31, 49, 38, 0.07);
+}
+
+body[data-page="pantry"] .workspace > .panel:nth-of-type(2) {
+  border-left-color: #526f91;
+}
+
+body[data-page="pantry"] #shoppingSection {
+  border-left-color: #3f7890;
+}
+
+body[data-page="pantry"] #recipeSection {
+  border-left-color: #c47a10;
+}
+
+body[data-page="pantry"] #outcomeSection {
+  border-left-color: #b6534c;
+}
+
+body[data-page="dashboard"] .dashboard-detail-grid > .panel:last-child {
+  border-left-color: #526f91;
+}
+
+body[data-page="admin"] .workspace > .panel:nth-of-type(2) {
+  border-left-color: #526f91;
+}
+
+body[data-page="admin"] .workspace > .panel:nth-of-type(3) {
+  border-left-color: #c47a10;
+}
+
+body[data-page="admin"] .workspace > .panel:nth-of-type(4) {
+  border-left-color: #b6534c;
+}
+
+body[data-page="pantry"] .panel-header h2,
+body[data-page="dashboard"] .panel-header h2,
+body[data-page="admin"] .panel-header h2 {
+  font-size: 1.5rem;
+}
+
+body[data-page="pantry"] .pantry-table th,
+body[data-page="admin"] .admin-table th {
+  background: #213f34;
+  color: #eaf2ed;
+}
+
+body[data-page="pantry"] .pantry-table td:first-child,
+body[data-page="admin"] .admin-table td:first-child {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+body[data-page="pantry"] .shopping-list,
+body[data-page="pantry"] .smart-suggestion-list {
+  overflow: hidden;
+  border-color: #d6dfd8;
+}
+
+body[data-page="pantry"] .shopping-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+
+body[data-page="pantry"] .smart-shopping-block {
+  margin-top: 28px;
+  border: 1px solid #d9e2dc;
+  border-radius: 8px;
+  background: #f6f9f6;
+  padding: 20px;
+}
+
+body[data-page="pantry"] .smart-shopping-block .smart-suggestion-list {
+  background: #ffffff;
+}
+
+body[data-page="pantry"] .recipe-card {
+  border: 0;
+  box-shadow: 0 9px 24px rgba(31, 49, 38, 0.11);
+}
+
+body[data-page="pantry"] .recipe-card h3 {
+  font-size: 1.2rem;
+}
+
+body[data-page="pantry"] .outcome-form {
+  border-radius: 8px;
+  background: #f7f8f6;
+  padding: 18px;
+}
+
+body[data-page="dashboard"] .metric-card,
+body[data-page="admin"] .metric-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  padding: 24px;
+}
+
+body[data-page="dashboard"] .metric-card::before,
+body[data-page="admin"] .metric-card::before {
+  display: block;
+  width: 42px;
+  height: 4px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+  background: var(--green);
+  content: "";
+}
+
+body[data-page="dashboard"] .metric-card.attention::before,
+body[data-page="admin"] .metric-card.attention::before {
+  background: var(--amber);
+}
+
+body[data-page="dashboard"] .metric-card.urgent::before,
+body[data-page="admin"] .metric-card.urgent::before {
+  background: var(--red);
+}
+
+body[data-page="dashboard"] .metric-card.waste::before,
+body[data-page="admin"] .metric-card.waste::before {
+  background: var(--blue);
+}
+
+body[data-page="dashboard"] .metric-card strong,
+body[data-page="admin"] .metric-card strong {
+  margin-top: 12px;
+  font-size: 2.75rem;
+}
+
+body[data-page="dashboard"] .dashboard-detail-grid {
+  gap: 20px;
+}
+
+body[data-page="dashboard"] .dashboard-table th {
+  background: #213f34;
+  color: #eaf2ed;
+}
+
+body[data-page="dashboard"] .outcome-summary-list > div {
+  min-height: 58px;
+  padding: 14px 4px;
+}
+
+body[data-page="dashboard"] .outcome-summary-list dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+body[data-page="dashboard"] .outcome-summary-list dt::before {
+  width: 5px;
+  height: 24px;
+  border-radius: 2px;
+  background: #b8c9bd;
+  content: "";
+}
+
+body[data-page="dashboard"] .outcome-summary-list > div:nth-child(2) dt::before,
+body[data-page="dashboard"] .outcome-summary-list > div:nth-child(3) dt::before {
+  background: #d78b84;
+}
+
+body[data-page="dashboard"] .outcome-summary-list > div:nth-child(4) dt::before {
+  background: #7188a4;
+}
+
+@media (min-width: 841px) {
+  body[data-page="pantry"] .app-shell,
+  body[data-page="dashboard"] .app-shell,
+  body[data-page="admin"] .app-shell {
+    width: min(1480px, calc(100% - 32px));
+    padding: 16px 0 36px;
+  }
+
+  body[data-page="pantry"] .workspace,
+  body[data-page="dashboard"] .workspace,
+  body[data-page="admin"] .workspace {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  body[data-page="pantry"] .workspace > :not(.workspace-header),
+  body[data-page="dashboard"] .workspace > :not(.workspace-header),
+  body[data-page="admin"] .workspace > :not(.workspace-header) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  body[data-page="pantry"] .workspace-header,
+  body[data-page="dashboard"] .workspace-header,
+  body[data-page="admin"] .workspace-header {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1 / span 100;
+    align-self: start;
+    width: 100%;
+    height: calc(100vh - 32px);
+    min-height: 600px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #173d30;
+    padding: 26px 20px;
+    box-shadow: 0 14px 34px rgba(24, 55, 42, 0.16);
+  }
+
+  body[data-page="pantry"] .workspace-header::before,
+  body[data-page="dashboard"] .workspace-header::before,
+  body[data-page="admin"] .workspace-header::before {
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-bottom: 22px;
+    color: #ffffff;
+    content: "FreshTrack";
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  body[data-page="pantry"] .workspace-header > div,
+  body[data-page="dashboard"] .workspace-header > div,
+  body[data-page="admin"] .workspace-header > div {
+    margin-top: 28px;
+    border-left: 3px solid #79aa8d;
+    padding-left: 14px;
+  }
+
+  body[data-page="pantry"] .workspace-header h1,
+  body[data-page="dashboard"] .workspace-header h1,
+  body[data-page="admin"] .workspace-header h1 {
+    font-size: 1.22rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-page="pantry"] .workspace-header .eyebrow,
+  body[data-page="dashboard"] .workspace-header .eyebrow,
+  body[data-page="admin"] .workspace-header .eyebrow {
+    margin-bottom: 6px;
+    color: #a9cabb;
+    font-size: 0.68rem;
+  }
+
+  body[data-page="pantry"] .header-actions,
+  body[data-page="dashboard"] .header-actions,
+  body[data-page="admin"] .header-actions {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  body[data-page="pantry"] .header-actions .ghost-button,
+  body[data-page="dashboard"] .header-actions .ghost-button,
+  body[data-page="admin"] .header-actions .ghost-button {
+    width: 100%;
+    min-height: 46px;
+    justify-content: flex-start;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    padding: 11px 14px;
+    text-align: left;
+  }
+
+  body[data-page="pantry"] .header-actions .ghost-button:hover,
+  body[data-page="dashboard"] .header-actions .ghost-button:hover,
+  body[data-page="admin"] .header-actions .ghost-button:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(2px);
+  }
+
+  body[data-page="pantry"] .header-actions button:last-child,
+  body[data-page="dashboard"] .header-actions button:last-child,
+  body[data-page="admin"] .header-actions button:last-child {
+    margin-top: 12px;
+    border-color: rgba(241, 190, 185, 0.24);
+    color: #ffd8d4;
+  }
+
+  body[data-page="pantry"] .food-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 841px) and (max-width: 1080px) {
+  body[data-page="pantry"] .workspace,
+  body[data-page="dashboard"] .workspace,
+  body[data-page="admin"] .workspace {
+    grid-template-columns: 218px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  body[data-page="pantry"] .workspace-header,
+  body[data-page="dashboard"] .workspace-header,
+  body[data-page="admin"] .workspace-header {
+    padding: 24px 17px;
+  }
+
+  body[data-page="pantry"] .dashboard-summary-grid,
+  body[data-page="dashboard"] .dashboard-summary-grid,
+  body[data-page="admin"] .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  body[data-page="pantry"] .workspace > .panel,
+  body[data-page="admin"] .workspace > .panel,
+  body[data-page="dashboard"] .dashboard-detail-grid > .panel {
+    border-left-width: 0;
+    border-top: 4px solid var(--green);
+  }
+
+  body[data-page="pantry"] .workspace > .panel:nth-of-type(2),
+  body[data-page="dashboard"] .dashboard-detail-grid > .panel:last-child,
+  body[data-page="admin"] .workspace > .panel:nth-of-type(2) {
+    border-top-color: #526f91;
+  }
+
+  body[data-page="pantry"] #shoppingSection,
+  body[data-page="admin"] .workspace > .panel:nth-of-type(3) {
+    border-top-color: #3f7890;
+  }
+
+  body[data-page="pantry"] #recipeSection {
+    border-top-color: #c47a10;
+  }
+
+  body[data-page="pantry"] #outcomeSection,
+  body[data-page="admin"] .workspace > .panel:nth-of-type(4) {
+    border-top-color: #b6534c;
+  }
+
+  body[data-page="dashboard"] .metric-card,
+  body[data-page="admin"] .metric-card {
+    min-height: 126px;
+    padding: 18px;
+  }
+
+  body[data-page="dashboard"] .metric-card::before,
+  body[data-page="admin"] .metric-card::before {
+    margin-bottom: 12px;
+  }
+
+  body[data-page="dashboard"] .metric-card strong,
+  body[data-page="admin"] .metric-card strong {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  body[data-page="pantry"] .smart-shopping-block {
+    padding: 15px;
+  }
+
+  body[data-page="pantry"] .outcome-form {
+    padding: 14px;
+  }
+
+  body[data-page="pantry"] .panel-header h2,
+  body[data-page="dashboard"] .panel-header h2,
+  body[data-page="admin"] .panel-header h2 {
+    font-size: 1.28rem;
+  }
+
+  body[data-page="dashboard"] .metric-card,
+  body[data-page="admin"] .metric-card {
+    min-height: 120px;
+  }
+}

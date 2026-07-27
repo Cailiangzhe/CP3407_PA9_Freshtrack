@@ -18,8 +18,10 @@ function renderFoodOutcomes() {
   submitButton.disabled = foods.length === 0;
 
   const emptyState = document.querySelector("#outcomeEmptyState");
+  const outcomeHistory = document.querySelector("#outcomeHistory");
   if (!outcomesLoaded) {
     document.querySelector("#outcomeTableBody").innerHTML = "";
+    outcomeHistory.hidden = true;
     emptyState.textContent = "Loading food outcomes...";
     emptyState.hidden = false;
     return;
@@ -27,12 +29,13 @@ function renderFoodOutcomes() {
 
   emptyState.textContent = "No food outcomes recorded yet.";
   emptyState.hidden = foodOutcomes.length > 0;
+  outcomeHistory.hidden = foodOutcomes.length === 0;
   document.querySelector("#outcomeTableBody").innerHTML = foodOutcomes.map((record) => {
     return `
       <tr>
-        <td>${FreshTrackStore.escapeHtml(record.foodName)}</td>
-        <td>${FreshTrackStore.escapeHtml(record.outcome)}</td>
-        <td>${FreshTrackStore.escapeHtml(record.recordedAt)}</td>
+        <td data-label="Food">${FreshTrackStore.escapeHtml(record.foodName)}</td>
+        <td data-label="Outcome">${FreshTrackStore.escapeHtml(record.outcome)}</td>
+        <td data-label="Recorded">${FreshTrackStore.escapeHtml(record.recordedAt)}</td>
       </tr>
     `;
   }).join("");

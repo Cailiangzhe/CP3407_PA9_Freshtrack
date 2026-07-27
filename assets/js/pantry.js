@@ -47,14 +47,14 @@ function renderFoods() {
 
     return `
       <tr>
-        <td>${FreshTrackStore.escapeHtml(food.name)}</td>
-        <td>${FreshTrackStore.escapeHtml(food.category)}</td>
-        <td>${FreshTrackStore.escapeHtml(food.quantity)}</td>
-        <td>${FreshTrackStore.escapeHtml(food.purchaseDate)}</td>
-        <td>${FreshTrackStore.escapeHtml(food.expiryDate)}</td>
-        <td><span class="risk-badge risk-${risk.className}">${risk.label}</span></td>
-        <td>${FreshTrackStore.escapeHtml(FreshTrackStore.formatMoney(food.price))}</td>
-        <td>
+        <td data-label="Name">${FreshTrackStore.escapeHtml(food.name)}</td>
+        <td data-label="Category">${FreshTrackStore.escapeHtml(food.category)}</td>
+        <td data-label="Quantity">${FreshTrackStore.escapeHtml(food.quantity)}</td>
+        <td data-label="Purchased">${FreshTrackStore.escapeHtml(food.purchaseDate)}</td>
+        <td data-label="Expires">${FreshTrackStore.escapeHtml(food.expiryDate)}</td>
+        <td data-label="Risk"><span class="risk-badge risk-${risk.className}">${risk.label}</span></td>
+        <td data-label="Price">${FreshTrackStore.escapeHtml(FreshTrackStore.formatMoney(food.price))}</td>
+        <td data-label="Actions">
           <div class="row-actions">
             <button class="table-button" type="button" data-action="edit" data-id="${FreshTrackStore.escapeHtml(food.id)}">Edit</button>
             <button class="table-button danger" type="button" data-action="delete" data-id="${FreshTrackStore.escapeHtml(food.id)}">Delete</button>

@@ -332,6 +332,10 @@ select:focus {
   min-width: 0;
 }
 
+.admin-table {
+  min-width: 760px;
+}
+
 .dashboard-table {
   min-width: 560px;
 }

@@ -81,11 +81,31 @@ DELETE /api/shopping-items/<item_id>
 
 GET    /api/food-outcomes
 POST   /api/food-outcomes
+
+GET    /api/admin/records  (admin only)
 ```
 
 Recording a food outcome inserts the history record and removes the matching pantry food in one MySQL transaction.
 
-## 6. Run tests
+## 6. Configure the testing/admin support view
+
+Register a normal account through the application, then use an administrator connection in MySQL Workbench to assign that test account the admin role:
+
+```sql
+UPDATE users
+SET role = 'admin'
+WHERE email = 'your-admin-email@example.com';
+```
+
+Log out and log in again so the Flask session reloads the updated role. Open:
+
+```text
+http://127.0.0.1:5000/admin.html
+```
+
+The page is read-only and displays up to 200 recent records from each project table. Password hashes are never selected or returned. Unauthenticated requests receive `401`, and authenticated non-admin users receive `403`.
+
+## 7. Run tests
 
 Run the JavaScript and mock-login tests:
 

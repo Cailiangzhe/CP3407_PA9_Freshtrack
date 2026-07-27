@@ -40,14 +40,14 @@ Students in shared accommodation, working adults with a weekly grocery routine, 
 
 | Area | Technology |
 |---|---|
-| Frontend | React / HTML / CSS / JavaScript |
+| Frontend | HTML / CSS / JavaScript |
 | Backend | Python Flask |
-| Database | SQLite (prototype), possible migration to MySQL |
+| Database | MySQL |
 | Version Control | Git and GitHub |
 | Testing | Unit, integration, and manual user-acceptance testing |
 | Project Management | GitHub Issues / GitHub Projects |
 
-The final stack may be adjusted based on lecturer feedback during the early practical sessions.
+The current application uses a Flask REST API, MySQL persistence, and Flask session authentication.
 
 ---
 
@@ -91,7 +91,7 @@ User stories converted from the requirements above. Priority follows the practic
 | US12 | Basic dashboard | 30 | 3 days |
 | US13 | Smart shopping suggestion | 30 | 2 days |
 | US14 | Responsive layout | 30 | 2 days |
-| US15 | Testing / admin support view | 40 | 2 days |
+| US15 | Testing / admin support view | 40 | 4 days |
 | US16 | Shared household mode | 40 | 5 days |
 | US17 | External reminders | 50 | 4 days |
 
@@ -141,7 +141,7 @@ User stories converted from the requirements above. Priority follows the practic
 
 ## Project Status
 
-Early requirements discovery is complete: the team has formed, the topic is settled, four user interviews have been conducted, and the requirements have been converted into the prioritised backlog and iteration plan above. The next step is iterative implementation, starting with Iteration 1.
+Iteration 3 implementation is in progress. FreshTrack now includes the planned US01-US15 workflows, MySQL persistence, automated frontend and backend tests, responsive layouts, and a protected testing/admin support view.
 
 ---
 

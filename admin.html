@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshTrack - Admin Support</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="admin" hidden>
+  <main class="app-shell">
+    <!-- US15: This page is served only after the backend confirms the admin role. -->
+    <section class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="eyebrow">Testing and admin support</p>
+          <h1>Database Records</h1>
+        </div>
+        <nav class="header-actions" aria-label="Application navigation">
+          <a class="ghost-button nav-link" href="pantry.html">Pantry</a>
+          <a class="ghost-button nav-link" href="dashboard.html">Dashboard</a>
+          <button class="ghost-button" id="adminLogoutBtn" type="button">Logout</button>
+        </nav>
+      </header>
+
+      <!-- Counts provide a quick database snapshot for testing and demonstration. -->
+      <section class="dashboard-summary-grid" id="adminSummary" aria-label="Database record summary">
+        <article class="metric-card">
+          <p>Users</p>
+          <strong id="adminUsersCount">0</strong>
+        </article>
+        <article class="metric-card attention">
+          <p>Pantry Records</p>
+          <strong id="adminFoodsCount">0</strong>
+        </article>
+        <article class="metric-card urgent">
+          <p>Shopping Items</p>
+          <strong id="adminShoppingCount">0</strong>
+        </article>
+        <article class="metric-card waste">
+          <p>Food Outcomes</p>
+          <strong id="adminOutcomesCount">0</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Users</h2>
+            <p>Password hashes are intentionally excluded.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table responsive-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead>
+            <tbody id="adminUsersTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="adminUsersEmpty">Loading user records...</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div><h2>Pantry Records</h2><p>Recent food records across test accounts.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table responsive-table">
+            <thead><tr><th>Owner</th><th>Food</th><th>Category</th><th>Qty</th><th>Expiry</th></tr></thead>
+            <tbody id="adminFoodsTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="adminFoodsEmpty">Loading pantry records...</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div><h2>Shopping Items</h2><p>Recent private shopping-list records.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table responsive-table">
+            <thead><tr><th>Owner</th><th>Item</th><th>Completed</th></tr></thead>
+            <tbody id="adminShoppingTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="adminShoppingEmpty">Loading shopping items...</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div><h2>Food Outcomes</h2><p>Recent recorded food outcomes.</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table responsive-table">
+            <thead><tr><th>Owner</th><th>Food</th><th>Outcome</th><th>Recorded</th></tr></thead>
+            <tbody id="adminOutcomesTableBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="adminOutcomesEmpty">Loading food outcomes...</p>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

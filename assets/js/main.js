@@ -73,6 +73,13 @@ function requireLoggedInUser(state) {
   return user;
 }
 
+// Shows the admin navigation control only when the server confirms the admin role.
+function updateAdminNavigation(user) {
+  document.querySelectorAll("[data-admin-only]").forEach((control) => {
+    control.hidden = user.role !== "admin";
+  });
+}
+
 // Confirms the Flask session before revealing a page that contains private user records.
 async function validateProtectedSession() {
   try {
@@ -84,6 +91,7 @@ async function validateProtectedSession() {
     }
 
     const user = syncPrototypeSession(result.user);
+    updateAdminNavigation(user);
     document.body.hidden = false;
     return user;
   } catch {
@@ -125,7 +133,7 @@ async function redirectLoggedInUser() {
 const cleanedPrototypeState = removeStoredPasswords(FreshTrackStore.loadState());
 FreshTrackStore.saveState(cleanedPrototypeState);
 
-const protectedPages = ["pantry", "dashboard"];
+const protectedPages = ["pantry", "dashboard", "admin"];
 window.FreshTrackSessionReady = protectedPages.includes(getPageName())
   ? validateProtectedSession()
   : Promise.resolve(null);

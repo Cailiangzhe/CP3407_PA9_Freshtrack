@@ -145,3 +145,14 @@ test("Food-outcome API records an outcome and retrieves history", async (context
   );
   assert.equal(fetchMock.mock.calls[1].arguments[0], "/api/food-outcomes");
 });
+test("Admin API retrieves the protected database-inspection snapshot", async (context) => {
+  const records = { users: [], foods: [], shoppingItems: [], foodOutcomes: [] };
+  const fetchMock = context.mock.fn(async () => createResponse({ success: true, records }));
+  const api = createApiClient(fetchMock);
+
+  const result = await api.getAdminRecords();
+
+  assert.deepEqual(result.records, records);
+  assert.equal(fetchMock.mock.calls[0].arguments[0], "/api/admin/records");
+  assert.equal(fetchMock.mock.calls[0].arguments[1].credentials, "same-origin");
+});

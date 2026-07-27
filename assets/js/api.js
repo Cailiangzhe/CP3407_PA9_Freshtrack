@@ -58,6 +58,7 @@
         `/api/shopping-items/${encodeURIComponent(itemId)}`,
         { method: "DELETE" }
       ),
+      getAdminRecords: () => request("/api/admin/records"),
       getFoods: () => request("/api/foods"),
       getFoodOutcomes: () => request("/api/food-outcomes"),
       getShoppingItems: () => request("/api/shopping-items"),

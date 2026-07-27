@@ -2,26 +2,8 @@ const FreshTrackStore = (() => {
   const STORAGE_KEY = "freshtrack_week3_iteration1_state";
 
   const defaultState = {
-    users: [
-      {
-        id: "user_demo_mia",
-        name: "Mia Household",
-        email: "mia@example.com",
-        password: "Demo123!"
-      }
-    ],
-    foods: [
-      {
-        id: "food_demo_milk",
-        userId: "user_demo_mia",
-        name: "Milk",
-        category: "Dairy",
-        quantity: 1,
-        purchaseDate: "2026-06-01",
-        expiryDate: "2026-06-10",
-        price: 3.50
-      }
-    ],
+    users: [],
+    foods: [],
     shoppingItems: [],
     foodOutcomes: [],
     sessionUserId: null

@@ -1,8 +1,16 @@
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_from_directory, session
 
+from backend.admin_repository import MySQLAdminRepository
+from backend.admin_routes import create_admin_blueprint
+from backend.admin_service import (
+    AdminAuthenticationError,
+    AdminAuthorizationError,
+    AdminService,
+    AdminServiceUnavailableError,
+)
 from backend.auth_routes import create_auth_blueprint
 from backend.auth_service import AuthService
 from backend.config import load_config
@@ -28,6 +36,7 @@ def create_app(
     food_repository=None,
     shopping_repository=None,
     outcome_repository=None,
+    admin_repository=None,
     database=None,
 ):
     """Create FreshTrack with replaceable database dependencies for automated tests."""
@@ -43,11 +52,14 @@ def create_app(
     active_food_repository = food_repository or MySQLFoodRepository(active_database)
     active_shopping_repository = shopping_repository or MySQLShoppingRepository(active_database)
     active_outcome_repository = outcome_repository or MySQLOutcomeRepository(active_database)
+    active_admin_repository = admin_repository or MySQLAdminRepository(active_database)
+    active_admin_service = AdminService(active_repository, active_admin_repository)
     app.extensions["freshtrack_database"] = active_database
     app.extensions["freshtrack_user_repository"] = active_repository
     app.extensions["freshtrack_food_repository"] = active_food_repository
     app.extensions["freshtrack_shopping_repository"] = active_shopping_repository
     app.extensions["freshtrack_outcome_repository"] = active_outcome_repository
+    app.extensions["freshtrack_admin_repository"] = active_admin_repository
     app.register_blueprint(create_auth_blueprint(AuthService(active_repository)))
     app.register_blueprint(create_food_blueprint(FoodService(active_food_repository)))
     app.register_blueprint(
@@ -56,10 +68,25 @@ def create_app(
     app.register_blueprint(
         create_outcome_blueprint(OutcomeService(active_outcome_repository))
     )
+    app.register_blueprint(create_admin_blueprint(active_admin_service))
 
     @app.get("/")
     def index():
         return send_from_directory(PROJECT_ROOT, "index.html")
+
+    @app.get("/admin.html")
+    def admin_page():
+        try:
+            active_admin_service.authorise(session.get("user_id"))
+        except AdminAuthenticationError as error:
+            session.clear()
+            return jsonify({"success": False, "message": str(error)}), 401
+        except AdminAuthorizationError as error:
+            return jsonify({"success": False, "message": str(error)}), 403
+        except AdminServiceUnavailableError as error:
+            return jsonify({"success": False, "message": str(error)}), 503
+
+        return send_from_directory(PROJECT_ROOT, "admin.html")
 
     @app.get("/api/health")
     def health():

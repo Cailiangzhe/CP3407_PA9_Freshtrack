@@ -66,8 +66,9 @@ This table records feedback actually raised during practical reviews and team de
 - US01-US15 are marked delivered and mapped to automated evidence on the [Testing page](testing.md).
 - JavaScript and Python suites contain 125 passing tests with zero local failures.
 - GitHub Actions runs both suites on every push and pull request.
+- The Docker Compose image build and container acceptance workflow completed successfully with healthy app and MySQL services.
 - The `/api/health` endpoint checks the configured MySQL connection.
-- Production mode requires an explicit secret key and secure session-cookie settings.
+- Production mode requires an explicit secret key and uses secure cookies by default; the local HTTP container demonstration uses an explicit documented override.
 - Only approved pages and assets are publicly served; `.env`, backend source, tests, SQL, and documentation return 404.
 - The [Deployment Guide](deployment.md) provides both native local and repeatable container deployment paths.
 

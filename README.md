@@ -73,6 +73,8 @@ Two supported execution paths are documented in the [Deployment Guide](docs/depl
 - native Flask with a local MySQL 8 service for development and classroom demonstration;
 - Docker Compose with Gunicorn, a dedicated MySQL 8.4 container, health checks, and persistent storage for a repeatable production-like deployment.
 
+A complete Compose image build and container acceptance run is recorded on the Deployment Guide. Both services reached healthy status and the database-backed authentication flow passed.
+
 The container configuration deliberately requires private secrets through `.env`; no passwords are committed to the repository.
 
 ## Requirements

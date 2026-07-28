@@ -60,13 +60,15 @@ Replace the placeholder values in `.env`:
 - `FLASK_SECRET_KEY` with the generated random value;
 - `MYSQL_PASSWORD` with a strong application password;
 - `MYSQL_ROOT_PASSWORD` with a different strong database-administration password;
+- `SESSION_COOKIE_SECURE=0` for the documented local HTTP demonstration;
+- `SESSION_COOKIE_SECURE=1` when the application is served through HTTPS;
 - `APP_PORT` only when port 8000 is unavailable.
 
 Validate and start the deployment:
 
 ```powershell
 docker compose config --quiet
-docker compose up --build -d
+docker compose up --build -d --wait
 docker compose ps
 ```
 
@@ -84,6 +86,21 @@ docker compose down
 ```
 
 `docker compose down` preserves the named MySQL volume and its records.
+
+## Verified Deployment Result
+
+A clean Docker Desktop deployment was executed on 28 July 2026 with transient generated secrets. The validation volume was removed after the test, and no validation credentials were written to the repository.
+
+| Acceptance check | Recorded result |
+|---|---|
+| Compose image build | FreshTrack Python 3.12 image built successfully with Gunicorn 26.0.0. |
+| Container health | `freshtrack-app-1` and `freshtrack-mysql-1` both reached `healthy`. |
+| Database health | `/api/health` returned HTTP 200 with `database: connected`. |
+| Authentication | Registration, session creation, logout, login, and session restoration all passed over the documented local URL. |
+| Schema | `users`, `foods`, `shopping_items`, and `food_outcomes` were present in MySQL 8.4. |
+| Runtime hardening | Gunicorn ran as the unprivileged `freshtrack` user with two workers and no runtime errors. |
+| Public file protection | `.env`, `README.md`, `backend/schema.sql`, and the test directory returned HTTP 404. |
+| Automated regression | 82 JavaScript and 43 Python tests passed before release. |
 
 ## Container Architecture
 
@@ -108,7 +125,9 @@ flowchart LR
 - The Docker image uses Python 3.12 and runs the application as an unprivileged `freshtrack` user.
 - Gunicorn replaces the Flask development server for the container deployment.
 - `.dockerignore` excludes `.env`, Git metadata, tests, reports, and documentation from the runtime image.
+- Gunicorn's unused control socket is disabled so the unprivileged runtime does not require a writable home directory.
 - Production mode refuses to start without `FLASK_SECRET_KEY`.
+- Production defaults to secure session cookies. The Compose default disables the flag only for its local HTTP demonstration; an HTTPS deployment must set `SESSION_COOKIE_SECURE=1`.
 - MySQL is not published to the host; only the Flask/Gunicorn port is exposed.
 - The application account receives access to the dedicated FreshTrack database rather than using the MySQL root account.
 - MySQL and the application both have health checks, and the application waits for a healthy database.

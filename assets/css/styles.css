@@ -1268,27 +1268,13 @@ tbody tr:hover td {
   box-shadow: 0 6px 18px rgba(30, 52, 39, 0.07);
 }
 
-.recipe-card::before {
+.recipe-card-image {
   display: block;
-  height: 108px;
+  width: calc(100% + 36px);
+  height: 150px;
   margin: 0 -18px 16px;
-  background-color: #dbe6dc;
-  background-image: url("../images/fresh-pantry.jpg");
-  background-position: center 55%;
-  background-size: cover;
-  content: "";
-}
-
-.recipe-card:nth-child(2)::before {
-  background-position: 30% 28%;
-}
-
-.recipe-card:nth-child(3)::before {
-  background-position: 74% 62%;
-}
-
-.recipe-card:nth-child(4)::before {
-  background-position: 48% 88%;
+  background: #dbe6dc;
+  object-fit: cover;
 }
 
 .recipe-card h3 {
@@ -1302,6 +1288,50 @@ tbody tr:hover td {
 
 .recipe-card strong {
   color: var(--text);
+}
+
+.recipe-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recipe-source-badge {
+  flex: 0 0 auto;
+  border-radius: 4px;
+  background: #e7eef5;
+  color: #45617f;
+  padding: 4px 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.recipe-source-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.recipe-source-link:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.recipe-image-credit {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-align: right;
+}
+
+.recipe-image-credit a {
+  color: var(--green);
+  font-weight: 700;
 }
 
 .dashboard-summary-grid {
@@ -1566,7 +1596,7 @@ body[data-page="register"] .auth-card h2 {
     grid-template-columns: 1fr;
   }
 
-  .recipe-card::before {
+  .recipe-card-image {
     height: 136px;
   }
 

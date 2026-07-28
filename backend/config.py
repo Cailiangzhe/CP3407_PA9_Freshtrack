@@ -17,6 +17,21 @@ def build_database_url():
     )
 
 
+def read_boolean_setting(name, default):
+    """Read an optional boolean environment setting with strict validation."""
+    value = os.getenv(name)
+    if value is None:
+        return default
+
+    normalised = value.strip().lower()
+    if normalised in {"1", "true", "yes", "on"}:
+        return True
+    if normalised in {"0", "false", "no", "off"}:
+        return False
+
+    raise RuntimeError(f"{name} must be a boolean value.")
+
+
 def load_config():
     """Return secure Flask and database settings from environment variables."""
     environment = os.getenv("FRESHTRACK_ENV", "development").strip().lower()
@@ -32,5 +47,8 @@ def load_config():
         "DATABASE_URL": build_database_url(),
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",
-        "SESSION_COOKIE_SECURE": environment == "production",
+        "SESSION_COOKIE_SECURE": read_boolean_setting(
+            "SESSION_COOKIE_SECURE",
+            environment == "production",
+        ),
     }

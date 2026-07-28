@@ -63,7 +63,7 @@ class ProductionConfigTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "FLASK_SECRET_KEY"):
                 load_config()
 
-    def test_production_enables_secure_session_cookies(self):
+    def test_production_cookie_security_uses_a_safe_default_and_explicit_override(self):
         environment = {
             "FRESHTRACK_ENV": "production",
             "FLASK_SECRET_KEY": "production-test-secret",
@@ -73,6 +73,15 @@ class ProductionConfigTests(unittest.TestCase):
 
         self.assertEqual(config["SECRET_KEY"], "production-test-secret")
         self.assertTrue(config["SESSION_COOKIE_SECURE"])
+
+        environment["SESSION_COOKIE_SECURE"] = "false"
+        with patch.dict(os.environ, environment, clear=True):
+            self.assertFalse(load_config()["SESSION_COOKIE_SECURE"])
+
+        environment["SESSION_COOKIE_SECURE"] = "invalid"
+        with patch.dict(os.environ, environment, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "SESSION_COOKIE_SECURE"):
+                load_config()
 
     def test_development_generates_a_secret_when_one_is_not_configured(self):
         with patch.dict(os.environ, {"FRESHTRACK_ENV": "development"}, clear=True):

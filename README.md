@@ -40,6 +40,7 @@ Students in shared accommodation, working adults with a weekly grocery routine, 
 | External data | TheMealDB recipe API with local fallback data |
 | Version control | Git and GitHub |
 | Testing | Node test runner, Python unittest, integration, security, and mock tests |
+| Deployment | Docker Compose, Gunicorn, and MySQL 8.4 |
 | Project management | GitHub Issues and GitHub Projects |
 
 ## Design Documentation
@@ -60,6 +61,19 @@ Editable Mermaid diagram sources are stored in [`docs/diagrams`](docs/diagrams).
 The [FreshTrack Testing page](docs/testing.md) documents the TDD process, test layers, US01-US15 acceptance traceability, boundary and failure datasets, local results, test commands, and continuous integration workflow.
 
 The current automated baseline is **125 passing tests**: 82 JavaScript tests and 43 Python unit, integration, security, and acceptance tests.
+
+## Delivered Solution
+
+The [FreshTrack Delivered Solution page](docs/delivered-solution.md) presents the final US01-US15 product, iteration delivery record, implemented feedback, demonstration path, interface evidence, and release scope.
+
+![FreshTrack pantry workspace](docs/ui-design/pantry-desktop.png)
+
+Two supported execution paths are documented in the [Deployment Guide](docs/deployment.md):
+
+- native Flask with a local MySQL 8 service for development and classroom demonstration;
+- Docker Compose with Gunicorn, a dedicated MySQL 8.4 container, health checks, and persistent storage for a repeatable production-like deployment.
+
+The container configuration deliberately requires private secrets through `.env`; no passwords are committed to the repository.
 
 ## Requirements
 

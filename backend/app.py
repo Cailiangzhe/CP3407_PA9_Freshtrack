@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, send_from_directory, session
+from flask import Flask, abort, jsonify, send_from_directory, session
 
 from backend.admin_repository import MySQLAdminRepository
 from backend.admin_routes import create_admin_blueprint
@@ -28,6 +28,12 @@ from backend.user_repository import MySQLUserRepository
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_PAGES = {
+    "index.html",
+    "register.html",
+    "pantry.html",
+    "dashboard.html",
+}
 
 
 def create_app(
@@ -42,7 +48,7 @@ def create_app(
     """Create FreshTrack with replaceable database dependencies for automated tests."""
     load_dotenv(PROJECT_ROOT / ".env")
 
-    app = Flask(__name__, static_folder=str(PROJECT_ROOT), static_url_path="")
+    app = Flask(__name__, static_folder=None)
     app.config.from_mapping(load_config())
     if test_config:
         app.config.update(test_config)
@@ -74,6 +80,11 @@ def create_app(
     def index():
         return send_from_directory(PROJECT_ROOT, "index.html")
 
+    @app.get("/assets/<path:filename>")
+    def public_asset(filename):
+        """Serve only browser assets from the dedicated public directory."""
+        return send_from_directory(PROJECT_ROOT / "assets", filename)
+
     @app.get("/admin.html")
     def admin_page():
         try:
@@ -95,5 +106,12 @@ def create_app(
         except Exception:
             return jsonify({"status": "unavailable", "database": "unavailable"}), 503
         return jsonify({"status": "ok", "database": "connected"})
+
+    @app.get("/<page_name>")
+    def public_page(page_name):
+        """Serve only the explicitly approved browser pages."""
+        if page_name not in PUBLIC_PAGES:
+            abort(404)
+        return send_from_directory(PROJECT_ROOT, page_name)
 
     return app

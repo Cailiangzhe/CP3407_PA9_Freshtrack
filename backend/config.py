@@ -1,4 +1,5 @@
 import os
+import secrets
 
 from sqlalchemy import URL
 
@@ -17,10 +18,19 @@ def build_database_url():
 
 
 def load_config():
-    """Return the Flask and database settings loaded from environment variables."""
+    """Return secure Flask and database settings from environment variables."""
+    environment = os.getenv("FRESHTRACK_ENV", "development").strip().lower()
+    secret_key = os.getenv("FLASK_SECRET_KEY", "").strip()
+
+    if environment == "production" and not secret_key:
+        raise RuntimeError("FLASK_SECRET_KEY is required in production.")
+    if not secret_key:
+        secret_key = secrets.token_hex(32)
+
     return {
-        "SECRET_KEY": os.getenv("FLASK_SECRET_KEY", "development-only-change-me"),
+        "SECRET_KEY": secret_key,
         "DATABASE_URL": build_database_url(),
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",
+        "SESSION_COOKIE_SECURE": environment == "production",
     }

@@ -30,6 +30,8 @@ Use a private local password instead of the placeholder. Do not commit the passw
 Create `.env` from `.env.example` and enter the local MySQL password and a long random Flask secret key.
 
 ```text
+FRESHTRACK_ENV=development
+FLASK_DEBUG=0
 FLASK_SECRET_KEY=replace-with-a-long-random-value
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
@@ -38,7 +40,9 @@ MYSQL_USER=freshtrack_app
 MYSQL_PASSWORD=replace-with-your-local-password
 ```
 
-The `.gitignore` file excludes `.env` from Git.
+The `.gitignore` file excludes `.env` from Git. Development debug mode is disabled by default. FreshTrack serves only the approved HTML pages and files inside `assets/`; configuration, backend source, tests, and project documentation are not public web resources.
+
+For a production deployment, set `FRESHTRACK_ENV=production`, keep `FLASK_DEBUG=0`, and provide a long random `FLASK_SECRET_KEY`. The application refuses to start in production without an explicit secret key and marks its session cookie as secure.
 
 ## 4. Run the backend
 

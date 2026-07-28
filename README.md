@@ -55,6 +55,12 @@ The final design evidence is collected in [FreshTrack Design Documentation](docs
 
 Editable Mermaid diagram sources are stored in [`docs/diagrams`](docs/diagrams).
 
+## Testing Documentation
+
+The [FreshTrack Testing page](docs/testing.md) documents the TDD process, test layers, US01-US15 acceptance traceability, boundary and failure datasets, local results, test commands, and continuous integration workflow.
+
+The current automated baseline is **125 passing tests**: 82 JavaScript tests and 43 Python unit, integration, security, and acceptance tests.
+
 ## Requirements
 
 | ID | Requirement | Delivery status |

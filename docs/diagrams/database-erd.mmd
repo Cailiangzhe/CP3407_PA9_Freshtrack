@@ -1,0 +1,44 @@
+erDiagram
+    USERS ||--o{ FOODS : owns
+    USERS ||--o{ SHOPPING_ITEMS : owns
+    USERS ||--o{ FOOD_OUTCOMES : records
+    FOODS o|--o{ FOOD_OUTCOMES : source_item
+
+    USERS {
+        varchar id PK
+        varchar name
+        varchar email UK
+        varchar password_hash
+        enum role
+        timestamp created_at
+    }
+
+    FOODS {
+        varchar id PK
+        varchar user_id FK
+        varchar name
+        varchar category
+        decimal quantity
+        date purchase_date
+        date expiry_date
+        decimal price
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SHOPPING_ITEMS {
+        varchar id PK
+        varchar user_id FK
+        varchar name
+        boolean completed
+        timestamp created_at
+    }
+
+    FOOD_OUTCOMES {
+        varchar id PK
+        varchar user_id FK
+        varchar food_id FK
+        varchar food_name
+        enum outcome
+        timestamp recorded_at
+    }

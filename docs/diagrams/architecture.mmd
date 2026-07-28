@@ -1,0 +1,34 @@
+flowchart LR
+    User[User browser]
+    Admin[Admin browser]
+    MealDB[TheMealDB public API]
+
+    subgraph Frontend[Frontend - HTML, CSS, JavaScript]
+        Pages[Login, Register, Pantry, Dashboard, Admin]
+        Controllers[Page controllers]
+        Utils[Domain utility modules]
+        ApiClient[FreshTrack API client]
+    end
+
+    subgraph Backend[Flask application]
+        App[Application factory and public-file allowlist]
+        Routes[Auth, Food, Shopping, Outcome, Admin routes]
+        Services[Validation, ownership, authentication, admin rules]
+        Repositories[MySQL repositories]
+    end
+
+    Database[SQLAlchemy engine]
+    MySQL[(MySQL freshtrack_cp3407)]
+
+    User --> Pages
+    Admin --> Pages
+    Pages --> Controllers
+    Controllers --> Utils
+    Controllers --> ApiClient
+    ApiClient -->|JSON and session cookie| App
+    App --> Routes
+    Routes --> Services
+    Services --> Repositories
+    Repositories --> Database
+    Database --> MySQL
+    Controllers -->|Public HTTPS requests| MealDB

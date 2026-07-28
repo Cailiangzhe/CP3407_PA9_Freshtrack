@@ -1,0 +1,91 @@
+classDiagram
+    direction LR
+
+    class FlaskApp {
+        +create_app()
+        +public_page(page_name)
+        +public_asset(filename)
+        +health()
+    }
+    class AuthRoutes {
+        +register()
+        +login()
+        +logout()
+        +current_session()
+    }
+    class FoodRoutes {
+        +list_foods()
+        +create_food()
+        +update_food()
+        +delete_food()
+    }
+    class ShoppingRoutes {
+        +list_items()
+        +create_item()
+        +update_item()
+        +delete_item()
+    }
+    class OutcomeRoutes {
+        +list_outcomes()
+        +record_outcome()
+    }
+    class AdminRoutes {
+        +get_records()
+    }
+    class AuthService {
+        +register(name, email, password)
+        +login(email, password)
+        +get_user(user_id)
+    }
+    class FoodService {
+        +list_foods(user_id)
+        +create_food(user_id, data)
+        +update_food(user_id, food_id, data)
+        +delete_food(user_id, food_id)
+    }
+    class ShoppingService {
+        +list_items(user_id)
+        +create_item(user_id, data)
+        +update_item(user_id, item_id, data)
+        +delete_item(user_id, item_id)
+    }
+    class OutcomeService {
+        +list_outcomes(user_id)
+        +record_outcome(user_id, data)
+    }
+    class AdminService {
+        +authorise(user_id)
+        +get_records(user_id)
+    }
+    class MySQLUserRepository
+    class MySQLFoodRepository
+    class MySQLShoppingRepository
+    class MySQLOutcomeRepository
+    class MySQLAdminRepository
+    class Database {
+        +connect()
+        +begin()
+        +ping()
+    }
+
+    FlaskApp --> AuthRoutes
+    FlaskApp --> FoodRoutes
+    FlaskApp --> ShoppingRoutes
+    FlaskApp --> OutcomeRoutes
+    FlaskApp --> AdminRoutes
+    AuthRoutes --> AuthService
+    FoodRoutes --> FoodService
+    ShoppingRoutes --> ShoppingService
+    OutcomeRoutes --> OutcomeService
+    AdminRoutes --> AdminService
+    AuthService --> MySQLUserRepository
+    FoodService --> MySQLFoodRepository
+    ShoppingService --> MySQLShoppingRepository
+    OutcomeService --> MySQLOutcomeRepository
+    AdminService --> MySQLUserRepository
+    AdminService --> MySQLAdminRepository
+    MySQLUserRepository --> Database
+    MySQLFoodRepository --> Database
+    MySQLShoppingRepository --> Database
+    MySQLOutcomeRepository --> Database
+    MySQLAdminRepository --> Database

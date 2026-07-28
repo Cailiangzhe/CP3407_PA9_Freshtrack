@@ -71,7 +71,7 @@ async function addSmartShoppingSuggestion(event) {
   }
 }
 
-// Keeps suggestions synchronized with pantry and shopping-list changes.
+// Keeps suggestions synchronized with pantry, shopping-list, and recipe changes.
 function bindSmartShoppingEvents() {
   if (!smartShoppingUser) return;
 
@@ -81,6 +81,7 @@ function bindSmartShoppingEvents() {
   );
   window.addEventListener("freshtrack:data-changed", renderSmartShoppingSuggestions);
   window.addEventListener("freshtrack:shopping-changed", renderSmartShoppingSuggestions);
+  window.addEventListener("freshtrack:recipes-changed", renderSmartShoppingSuggestions);
   renderSmartShoppingSuggestions();
 }
 

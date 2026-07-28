@@ -1,13 +1,20 @@
 (function createSmartShoppingUtils(root, factory) {
-  const api = factory();
+  const recipeUtils = typeof module === "object" && module.exports
+    ? require("./recipe-utils.js")
+    : root?.FreshTrackRecipes;
+  const api = factory(recipeUtils);
 
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.FreshTrackSmartShopping = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function smartShoppingUtilsFactory() {
+})(typeof globalThis !== "undefined" ? globalThis : this, function smartShoppingUtilsFactory(recipeUtils) {
   const DEFAULT_LOW_STOCK_THRESHOLD = 1;
 
-  // Normalizes pantry, recipe, and shopping names for duplicate-safe matching.
+  // Reuses the recipe normalizer so pantry typos and aliases behave consistently.
   function normalizeName(value) {
+    if (typeof recipeUtils?.normalizeName === "function") {
+      return recipeUtils.normalizeName(value);
+    }
+
     return String(value || "").trim().toLowerCase();
   }
 
@@ -86,23 +93,27 @@
       });
       if (!hasPantryMatch) continue;
 
-      for (const ingredient of ingredients) {
+      const missingIngredients = ingredients.filter((ingredient) => {
+        return !pantryTotals.has(normalizeName(ingredient));
+      });
+      const suggestionIngredients = recipe.external
+        ? missingIngredients.slice(0, 4)
+        : missingIngredients;
+
+      for (const ingredient of suggestionIngredients) {
         const normalizedName = normalizeName(ingredient);
-        if (
-          !normalizedName
-          || pantryTotals.has(normalizedName)
-          || activeShoppingNames.has(normalizedName)
-        ) {
-          continue;
-        }
+        if (!normalizedName || activeShoppingNames.has(normalizedName)) continue;
 
         const suggestion = recipeSuggestions.get(normalizedName) || {
           key: `recipe:${normalizedName}`,
           name: String(ingredient).trim(),
           type: "recipe",
-          label: "Recipe ingredient",
-          recipeNames: new Set()
+          label: recipe.external ? "API recipe ingredient" : "Recipe ingredient",
+          recipeNames: new Set(),
+          includesApiRecipe: false
         };
+        suggestion.includesApiRecipe = suggestion.includesApiRecipe || Boolean(recipe.external);
+        if (suggestion.includesApiRecipe) suggestion.label = "API recipe ingredient";
         suggestion.recipeNames.add(String(recipe.name || "Recipe").trim());
         recipeSuggestions.set(normalizedName, suggestion);
       }

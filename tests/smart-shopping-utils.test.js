@@ -103,3 +103,49 @@ test("US13 returns no suggestions without a valid current user", () => {
 
   assert.deepEqual(getSmartShoppingSuggestions(foods, [], recipes, ""), []);
 });
+test("US13 shares recipe aliases for uncommon pantry names", () => {
+  const foods = [{ userId, name: "watermalon", quantity: 2 }];
+  const uncommonRecipes = [
+    {
+      id: "recipe_watermelon",
+      name: "Watermelon Feta Salad",
+      ingredients: ["Watermelon", "Feta", "Mint"]
+    }
+  ];
+
+  const missingNames = getSmartShoppingSuggestions(
+    foods,
+    [],
+    uncommonRecipes,
+    userId
+  )
+    .filter((suggestion) => suggestion.type === "recipe")
+    .map((suggestion) => suggestion.name);
+
+  assert.deepEqual(missingNames, ["Feta", "Mint"]);
+});
+
+test("US13 includes a bounded set of missing ingredients from a matched API recipe", () => {
+  const foods = [{ userId, name: "Steak", quantity: 2 }];
+  const apiRecipes = [
+    {
+      id: "api_recipe_1",
+      name: "API Beef Dish",
+      ingredients: ["Beef", "Onion", "Garlic", "Cumin", "Pepper", "Salt"],
+      external: true
+    }
+  ];
+
+  const apiSuggestions = getSmartShoppingSuggestions(
+    foods,
+    [],
+    apiRecipes,
+    userId
+  ).filter((suggestion) => suggestion.label === "API recipe ingredient");
+
+  assert.deepEqual(
+    apiSuggestions.map((suggestion) => suggestion.name),
+    ["Cumin", "Garlic", "Onion", "Pepper"]
+  );
+  assert.equal(apiSuggestions.some((suggestion) => suggestion.name === "Salt"), false);
+});

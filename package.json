@@ -1,11 +1,12 @@
 {
-  "name": "freshtrack-iteration-2",
+  "name": "freshtrack",
   "version": "1.0.0",
   "private": true,
-  "description": "FreshTrack automated test suite",
+  "description": "FreshTrack smart pantry application and automated test suite",
   "scripts": {
     "test": "node --test --test-isolation=none tests/*.test.js",
     "test:mock": "node --test --test-isolation=none tests/auth-service.mock.test.js",
-    "test:backend": "python -m unittest discover -s tests -p \"test_*.py\""
+    "test:backend": "python -m unittest discover -s tests -p \"test_*.py\"",
+    "test:all": "npm test && npm run test:backend"
   }
 }

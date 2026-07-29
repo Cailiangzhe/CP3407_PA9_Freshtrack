@@ -45,8 +45,11 @@ This structure supports SRP by giving pages, API transport, validation, and pers
 ```powershell
 python -m pip install -r requirements.txt
 npm run test:all
+npm.cmd run verify:docs
 python run.py
 ```
+
+The documentation verifier requires no third-party package. It checks the final evidence set and resolves repository-local Markdown links before a change reaches `main`.
 
 The Flask development path uses the local `.env` and MySQL service. Debug mode remains disabled unless deliberately enabled.
 
@@ -67,20 +70,23 @@ The Docker build installs pinned Python dependencies, creates an unprivileged `f
 ```mermaid
 flowchart LR
     Source[Branch source]
+    Docs[Evidence and local-link check]
     JS[82 JavaScript tests]
     Python[43 Python tests]
     Build[Compose config and image build]
     Health[App and MySQL health checks]
     Delivery[Merge and demonstration]
 
+    Source --> Docs
     Source --> JS
     Source --> Python
+    Docs --> Build
     JS --> Build
     Python --> Build
     Build --> Health --> Delivery
 ```
 
-`npm run test:all` is the single local regression command. GitHub Actions uses the same JavaScript and Python commands on Ubuntu with Node.js 22 and Python 3.12. The release baseline is 125 passing tests.
+`npm run test:all` is the single local regression command. `npm run verify:docs` checks final evidence pages and local links. GitHub Actions runs these commands on Ubuntu with Node.js 22 and Python 3.12. The release baseline is 125 passing tests.
 
 ## External API Resilience
 

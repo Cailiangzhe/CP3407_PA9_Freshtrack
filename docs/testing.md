@@ -98,7 +98,7 @@ python -m unittest tests.test_acceptance_workflows -v
 
 ## Continuous Integration
 
-The workflow in [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) runs both automated suites for every push and every pull request into `main`. It uses a clean Ubuntu environment with Node.js 22 and Python 3.12, installs the pinned backend dependencies, and fails the pull request check when any test fails.
+The workflow in [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) verifies required evidence pages and local Markdown links, then runs both automated suites for every push and every pull request into `main`. It uses a clean Ubuntu environment with Node.js 22 and Python 3.12, installs the pinned backend dependencies, and fails the pull request check when documentation or tests fail.
 
 CI tests use injected repositories and do not require production credentials, a live MySQL service, or an external recipe API key. The real MySQL connection is verified separately through the local `/api/health` runtime check before demonstration.
 

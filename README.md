@@ -1,5 +1,7 @@
 # FreshTrack - Smart Pantry and Food Waste Reduction App
 
+[![FreshTrack tests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml)
+
 FreshTrack is a household pantry application that helps people notice food before it expires, reduce avoidable food waste, and plan grocery purchases. It was developed as a team project for **CP3407 Advanced Software Engineering** at James Cook University (Group **PA9**).
 
 > **Project stage:** Iteration 3 completed. User stories US01-US15 are implemented; US16-US17 remain future scope.
@@ -73,9 +75,17 @@ Two supported execution paths are documented in the [Deployment Guide](docs/depl
 - native Flask with a local MySQL 8 service for development and classroom demonstration;
 - Docker Compose with Gunicorn, a dedicated MySQL 8.4 container, health checks, and persistent storage for a repeatable production-like deployment.
 
-A complete Compose image build and container acceptance run is recorded on the Deployment Guide. Both services reached healthy status and the database-backed authentication flow passed.
+A complete Compose image build and container acceptance run is recorded in the Deployment Guide. Both services reached healthy status and the database-backed authentication flow passed.
 
 The container configuration deliberately requires private secrets through `.env`; no passwords are committed to the repository.
+
+## Engineering Process and Tools
+
+The [Engineering Process page](docs/engineering-process.md) records the real Issue, project board, branch, commit, Pull Request, CI, defect-tracking, iteration, and Definition of Done workflow used by the team.
+
+The [Development and Build Tools page](docs/development-tools.md) explains how GitHub, modular browser code, Flask, SQLAlchemy, MySQL, automated tests, GitHub Actions, Docker, Gunicorn, Mermaid, and TheMealDB support the delivered solution.
+
+Future changes follow the repository [Contributing Guide](CONTRIBUTING.md), bug form, and Pull Request template so that scope, test evidence, privacy, review, and retesting remain visible.
 
 ## Requirements
 

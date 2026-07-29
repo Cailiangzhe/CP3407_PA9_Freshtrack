@@ -1,0 +1,101 @@
+name: Bug report
+description: Record a reproducible FreshTrack defect and its retest evidence.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe one defect per Issue. Remove passwords, session cookies, private environment values, and personal pantry data from all evidence.
+
+  - type: input
+    id: user-story
+    attributes:
+      label: Related user story
+      description: Enter the affected story, requirement, or workflow.
+      placeholder: US07 - Update food records
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Select the highest impact that accurately describes the defect.
+      options:
+        - Low - minor visual, wording, layout, or usability problem
+        - Medium - feature works incorrectly but a workaround exists
+        - High - core workflow blocked, data loss, privacy risk, or demonstration failure
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Record browser, viewport, operating system, branch or commit, and execution mode.
+      placeholder: |
+        Browser and viewport:
+        Operating system:
+        Branch or commit:
+        Native or Docker:
+    validations:
+      required: true
+
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions and test data
+      description: Describe the required account role and safe test data.
+      placeholder: Logged in as a normal user with one pantry item.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Provide numbered actions that reproduce the problem consistently.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Attach a redacted screenshot, relevant console output, or failing test name.
+
+  - type: textarea
+    id: retest
+    attributes:
+      label: Fix and retest plan
+      description: State the expected automated regression test and manual retest steps.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Evidence safety
+      options:
+        - label: I checked that this Issue contains no password, session cookie, private `.env` value, or personal pantry data.
+          required: true

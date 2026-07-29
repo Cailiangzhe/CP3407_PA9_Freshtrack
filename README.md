@@ -87,6 +87,16 @@ The [Development and Build Tools page](docs/development-tools.md) explains how G
 
 Future changes follow the repository [Contributing Guide](CONTRIBUTING.md), bug form, and Pull Request template so that scope, test evidence, privacy, review, and retesting remain visible.
 
+## Final Assessment Evidence
+
+The [Final Project Report](docs/project-report.md) gives a concise account of the problem, planned scope, delivered system, engineering decisions, quality results, deployment, limitations, and conclusion.
+
+The [Rubric Evidence Index](docs/rubric-evidence.md) maps all eight assessment criteria to specific repository pages, implementation files, tests, Issues, Pull Requests, and verification results. It is the fastest starting point for final review.
+
+The [Changelog](CHANGELOG.md) records the three delivered increments and clearly separates the submitted US01-US15 release from US16-US17 future scope.
+
+Run `npm.cmd run verify:docs` to confirm that the required evidence pages exist and every repository-local Markdown link resolves.
+
 ## Requirements
 
 | ID | Requirement | Delivery status |

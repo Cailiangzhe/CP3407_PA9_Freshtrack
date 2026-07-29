@@ -7,7 +7,7 @@ This page records how FreshTrack used version control, GitHub collaboration, and
 | Evidence | Recorded result | Repository source |
 |---|---:|---|
 | User stories, tasks, reviews, and bugs | 31 Issues: 28 closed and 3 open | [Issues](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues?q=is%3Aissue) |
-| Controlled integration | 18 Pull Requests, all merged | [Pull Requests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pulls?q=is%3Apr) |
+| Controlled integration | 19 merged Pull Requests before the current final-review branch | [Pull Requests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pulls?q=is%3Apr) |
 | Automated quality gate | 125 tests on every push and Pull Request | [GitHub Actions](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml) |
 | Planned delivery | US01-US15 completed across three iterations | [Product backlog](../README.md#product-backlog) |
 | Deployment evidence | App and MySQL containers reached healthy status | [Deployment verification](deployment.md#verified-deployment-result) |
@@ -55,7 +55,7 @@ Pull Requests provide a visible integration checkpoint between a branch and `mai
 | Iteration 1 | [PR #6: US06 expiry risk labels](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/6) | Feature branch and story-level merge |
 | Iteration 2 | [PR #21: US07](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/21), [PR #26: tests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/26), [PR #28: completed workflows](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/28) | Incremental feature and test delivery |
 | Iteration 3 | [PR #35: MySQL](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/35), [PR #40: responsive layout](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/40), [PR #41: admin support](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/41) | Cross-layer frontend, backend, and database integration |
-| Release quality | [PR #46: security](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/46), [PR #48: acceptance testing and CI](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/48), [PR #49: deployment](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/49) | Security, regression protection, and repeatable delivery |
+| Release quality | [PR #46: security](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/46), [PR #48: acceptance testing and CI](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/48), [PR #49: deployment](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/49), [PR #50: engineering evidence](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pull/50) | Security, regression protection, repeatable delivery, and final process evidence |
 
 GitHub Actions checks out the branch, configures Node.js 22 and Python 3.12, installs backend dependencies, and runs both test suites. A failed check blocks a confident merge and remains visible on the Pull Request, as demonstrated when the Node 22 compatibility issue was corrected before PR #48 merged.
 
@@ -106,5 +106,7 @@ A FreshTrack change is done when:
 | How can the release be deployed? | [Deployment guide](deployment.md) |
 | Which tools and libraries were selected? | [Development tools](development-tools.md) |
 | How should future changes be contributed? | [Contributing guide](../CONTRIBUTING.md) |
+| What is the complete technical narrative? | [Final project report](project-report.md) |
+| Where is each assessment criterion evidenced? | [Rubric evidence index](rubric-evidence.md) |
 
 These pages separate planning, design, testing, delivery, operations, and process evidence while using consistent terminology and cross-references.

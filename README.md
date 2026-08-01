@@ -53,10 +53,12 @@ The final design evidence is collected in [FreshTrack Design Documentation](docs
 - a current backend class diagram;
 - the MySQL entity-relationship design;
 - login and add-food sequence diagrams;
-- desktop and mobile interface design evidence;
+- an editable Figma low-fidelity prototype plus final desktop and mobile interface evidence;
 - user-story-to-component traceability and design rationale.
 
 Editable Mermaid diagram sources are stored in [`docs/diagrams`](docs/diagrams).
+
+The initial interface flow can be reviewed in the editable [FreshTrack Figma prototype](https://www.figma.com/design/KHkOIwmnNxlfgPvChsrr67). A permanent PNG preview is also stored with the repository design evidence.
 
 ## Testing Documentation
 

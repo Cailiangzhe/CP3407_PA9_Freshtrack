@@ -43,9 +43,9 @@ This index maps the final FreshTrack repository to all eight CP3407 project crit
 - [Class Diagram](class-diagram.md) represents the implemented backend classes and responsibilities using Mermaid UML source.
 - [Database Design](database-design.md) documents entities, ownership, foreign keys, indexes, and transaction choices and includes an editable diagrams.net ERD.
 - [Login Sequence](login-sequence-diagram.md) and [Add Food Sequence](add-food-sequence-diagram.md) show successful and failure interactions.
-- [Interface Design](interface-design.md) links an editable diagrams.net wireframe prototype to page responsibilities, accessibility, responsive behaviour, design evolution, and final screenshots.
+- [Interface Design](interface-design.md) links an editable Figma low-fidelity prototype to page responsibilities, accessibility, responsive behaviour, design evolution, and final screenshots. A diagrams.net source remains as supplementary repository-native evidence.
 
-**Verification:** Native `.drawio` sources, Mermaid sources, SVG previews, implementation screenshots, and SQL schema evidence are retained in the repository. Every design page links design decisions to implemented components.
+**Verification:** The editable Figma prototype, repository PNG preview, native `.drawio` sources, Mermaid sources, SVG previews, implementation screenshots, and SQL schema evidence are retained or directly linked. Every design page connects design decisions to implemented components.
 
 ## 3. Implementation / Code
 

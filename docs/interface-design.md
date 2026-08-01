@@ -25,14 +25,16 @@ The final interface follows five design goals:
 
 ## Prototype Tool Evidence
 
-The interface design is supported by an editable diagrams.net wireframe prototype covering authentication, pantry management, dashboard review, and the mobile pantry flow. The frames provide traceability from the early interaction design to the implemented pages shown later in this document.
+Early interface planning is recorded in an editable black-and-white Figma prototype. It covers authentication, pantry management, dashboard review, and the mobile pantry flow before final colours, imagery, and visual polish were applied. The frames provide traceability from the initial interaction design to the implemented pages shown later in this document.
 
-![FreshTrack interface prototype](ui-design/freshtrack-interface-prototype.svg)
+![FreshTrack Figma low-fidelity prototype](ui-design/freshtrack-figma-prototype.png)
 
-- Online prototype editor: [diagrams.net](https://app.diagrams.net/)
-- Editable prototype: [`freshtrack-interface-prototype.drawio`](ui-design/freshtrack-interface-prototype.drawio)
-- Repository preview: [`freshtrack-interface-prototype.svg`](ui-design/freshtrack-interface-prototype.svg)
+- Editable online prototype: [FreshTrack Initial Low-Fidelity Prototype in Figma](https://www.figma.com/design/KHkOIwmnNxlfgPvChsrr67)
+- Repository preview: [`freshtrack-figma-prototype.png`](ui-design/freshtrack-figma-prototype.png)
+- Core frames: account access, desktop pantry, desktop dashboard, and mobile pantry.
+- Prototype interactions: login and registration continue to the pantry, while pantry and dashboard navigation link the main desktop workflow.
 - Story coverage: US01-US04 authentication and pantry entry, US12 dashboard review, and US14 responsive mobile behaviour.
+- Supplementary editable archive: [`freshtrack-interface-prototype.drawio`](ui-design/freshtrack-interface-prototype.drawio) with [`SVG preview`](ui-design/freshtrack-interface-prototype.svg).
 
 ## Visual System
 

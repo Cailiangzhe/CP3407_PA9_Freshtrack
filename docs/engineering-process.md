@@ -1,18 +1,40 @@
 # FreshTrack Engineering Process
 
-This page records how FreshTrack used version control, GitHub collaboration, and iterative agile development. The evidence snapshot was checked against the public repository on 29 July 2026.
+This page records how FreshTrack used version control, GitHub collaboration, and iterative agile development. Git history was checked through 1 August 2026; the Issue and board counts retain the documented 29 July 2026 snapshot.
 
 ## Evidence Snapshot
 
 | Evidence | Recorded result | Repository source |
 |---|---:|---|
 | User stories, tasks, reviews, and bugs | 31 Issues: 28 closed and 3 open | [Issues](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues?q=is%3Aissue) |
-| Controlled integration | 19 merged Pull Requests before the current final-review branch | [Pull Requests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pulls?q=is%3Apr) |
+| Controlled integration | 20 merged Pull Requests through the final evidence baseline | [Pull Requests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/pulls?q=is%3Apr) |
 | Automated quality gate | 125 tests on every push and Pull Request | [GitHub Actions](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml) |
 | Planned delivery | US01-US15 completed across three iterations | [Product backlog](../README.md#product-backlog) |
 | Deployment evidence | App and MySQL containers reached healthy status | [Deployment verification](deployment.md#verified-deployment-result) |
 
 Issue assignments show participation from all three team members: 15 assignments to `Isaac-wsh`, 8 to `Yuanbo111`, and 7 to `Cailiangzhe`. Assignment counts include user stories, testing, design, review, and planning work rather than code commits alone.
+
+## Final Live Evidence
+
+[![FreshTrack tests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml)
+
+| Live evidence | Direct review link | Expected final state |
+|---|---|---|
+| Main branch quality gate | [GitHub Actions workflow](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml) | Documentation verification, 82 JavaScript tests, and 43 Python tests pass. |
+| Project tracking | [Repository Projects](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/projects) | The Iteration 3 board shows delivered stories in `Done`. |
+| Release source | [`main`](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/tree/main) | Final code, tests, design sources, deployment files, and evidence pages are available from one branch. |
+
+### Iteration 3 Board Snapshot
+
+| Board item | Issue | Final status |
+|---|---|---|
+| Reflect on Iteration 2 and adjust Iteration 3 | [#29](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/29) | Done |
+| US14 Responsive layout | [#30](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/30) | Done |
+| US12 Basic dashboard | [#31](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/31) | Done |
+| US13 Smart shopping suggestions | [#32](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/32) | Done |
+| US15 MySQL integration and testing support | [#33](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/33) | Done |
+
+This repository snapshot keeps the final story state reviewable even when the GitHub Project requires collaborator access.
 
 ## Version Control Workflow
 
@@ -79,6 +101,12 @@ FreshTrack used three iterations with prioritised user stories, estimates, tasks
 | Iteration 1 | US01-US06 | [Issue #13: review and velocity](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/13) | Accounts, private pantry, food entry/list, and expiry risk |
 | Iteration 2 | US07-US11 | [Issue #20: backlog from velocity](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/20), [Issue #22: completed vs unfinished](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/22) | Updates, use-soon, shopping, recipes, and food outcomes |
 | Iteration 3 | US12-US15 | [Issue #29: retrospective and adjusted plan](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/issues/29) | Dashboard, suggestions, responsive UI, MySQL, testing, and admin support |
+
+### Iteration 2 Burn-down
+
+![Iteration 2 burn-down graph](iteration-2-burndown.png)
+
+The graph records **remaining estimated work**, not the velocity ratio. Its x-axis counts working days left from Day 6 to Day 0, and its y-axis shows remaining developer-days from the 10.0 developer-day Iteration 2 backlog. The actual line reaches zero on Day 0 after US07-US11 are completed. With 6 working days and 3 members, team capacity was 18 developer-days and the recorded velocity ratio was `10.0 / 18 = 0.56`.
 
 The team protected the release from late scope growth by retaining US16 shared-household mode and US17 external reminders as future scope. Feedback from each practical demonstration was converted into focused changes, including page separation, date controls, expiry guidance, interface refinement, recipe matching, responsive layouts, and deployment hardening.
 

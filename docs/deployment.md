@@ -134,16 +134,18 @@ flowchart LR
 - MySQL data is retained in the `freshtrack_mysql_data` named volume.
 - TheMealDB remains optional; local recipes keep the core workflow available during external API failure.
 
-## Deployment Acceptance Checklist
+## Verified Deployment Acceptance Checklist
 
-- [ ] `.env` contains new passwords and is not committed.
-- [ ] `docker compose config --quiet` succeeds.
-- [ ] Both services report healthy in `docker compose ps`.
-- [ ] `/api/health` returns HTTP 200 and `database: connected`.
-- [ ] A user can register, log out, and log in again.
-- [ ] Pantry, shopping, outcomes, dashboard, recipes, and admin authorisation behave as demonstrated.
-- [ ] `.env`, `/backend/schema.sql`, `/tests`, and `/README.md` return 404 through the web server.
-- [ ] GitHub Actions and the local 125-test suite pass for the release commit.
+This completed checklist records the clean Docker Compose acceptance run performed on 28 July 2026. Repeat the same checks before the classroom demonstration if the local environment or release commit changes.
+
+- [x] `.env` contains new passwords and is not committed.
+- [x] `docker compose config --quiet` succeeds.
+- [x] Both services report healthy in `docker compose ps`.
+- [x] `/api/health` returns HTTP 200 and `database: connected`.
+- [x] A user can register, log out, and log in again.
+- [x] Pantry, shopping, outcomes, dashboard, recipes, and admin authorisation behave as demonstrated.
+- [x] `.env`, `/backend/schema.sql`, `/tests`, and `/README.md` return 404 through the web server.
+- [x] GitHub Actions and the local 125-test suite pass for the release commit.
 
 ## Operational Notes
 

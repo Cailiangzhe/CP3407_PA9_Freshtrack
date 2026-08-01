@@ -98,7 +98,7 @@ This index maps the final FreshTrack repository to all eight CP3407 project crit
 
 - Three iterations organise stories by dependency, priority, estimate, and user outcome.
 - Iteration review Issues record completed work, actual velocity, unfinished work, and adjusted backlogs.
-- The [Iteration 2 burn-down graph](engineering-process.md#iteration-2-burn-down) compares ideal and actual remaining work from Day 6 to Day 0.
+- The [Iteration 2](engineering-process.md#iteration-2-burn-down) and [Iteration 3](engineering-process.md#iteration-3-burn-down) burn-down graphs compare ideal and actual remaining work using each iteration's working-day countdown.
 - GitHub Projects exposes Todo, In Progress, and Done states; assignments distribute planning, development, database, test, and documentation work.
 - Practical feedback became focused improvements such as page separation, date controls, risk guidance, interface polish, recipe matching, responsive layouts, and deployment hardening.
 

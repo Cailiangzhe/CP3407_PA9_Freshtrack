@@ -108,6 +108,12 @@ FreshTrack used three iterations with prioritised user stories, estimates, tasks
 
 The graph records **remaining estimated work**, not the velocity ratio. Its x-axis counts working days left from Day 6 to Day 0, and its y-axis shows remaining developer-days from the 10.0 developer-day Iteration 2 backlog. The actual line reaches zero on Day 0 after US07-US11 are completed. With 6 working days and 3 members, team capacity was 18 developer-days and the recorded velocity ratio was `10.0 / 18 = 0.56`.
 
+### Iteration 3 Burn-down
+
+![Iteration 3 burn-down graph](iteration-3-burndown.png)
+
+The Iteration 3 graph uses the same remaining-work convention. Its x-axis counts working days left from Day 9 to Day 0, and its y-axis starts with the 11.0 developer-day US12-US15 backlog. US12, US13, and US14 reduce the remaining work on Work Days 3, 5, and 7. US15 began earlier as cross-layer MySQL, testing, and administrator-support work, but it is counted as complete only on Work Day 9 after its full acceptance conditions were met. With 9 working days and 3 members, team capacity was 27 developer-days and the recorded velocity ratio was `11.0 / 27 = 0.41`.
+
 The team protected the release from late scope growth by retaining US16 shared-household mode and US17 external reminders as future scope. Feedback from each practical demonstration was converted into focused changes, including page separation, date controls, expiry guidance, interface refinement, recipe matching, responsive layouts, and deployment hardening.
 
 ## Definition of Done

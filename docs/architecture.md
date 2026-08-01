@@ -43,6 +43,17 @@ flowchart LR
 
 The editable Mermaid source is available in [`diagrams/architecture.mmd`](diagrams/architecture.mmd). GitHub renders this source online, and it can also be opened in the Mermaid Live Editor.
 
+## Online UML Tool Evidence
+
+The component architecture is also supplied in the native diagrams.net format so the submitted UML-style component model can be inspected and edited with an online diagram tool.
+
+![FreshTrack component architecture](diagrams/architecture-online.svg)
+
+- Online editor: [diagrams.net](https://app.diagrams.net/)
+- Editable source: [`architecture-online.drawio`](diagrams/architecture-online.drawio)
+- Repository preview: [`architecture-online.svg`](diagrams/architecture-online.svg)
+- Traceability: the diagram follows the implemented Browser UI, Client Logic, Flask Routes, Services, Repositories, MySQL, and optional recipe-source boundaries.
+
 ## Layer Responsibilities
 
 | Layer | Main components | Responsibility |

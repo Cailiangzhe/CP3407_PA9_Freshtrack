@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-08-01T00:00:00.000Z" agent="FreshTrack design evidence" type="device" compressed="false">
+  <diagram id="freshtrack" name="Page-1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="FreshTrack Component Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1320" height="42" as="geometry"/></mxCell>
+        <mxCell id="browser" value="Browser UI
+Login, Register, Pantry, Dashboard, Admin" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="50" y="120" width="210" height="140" as="geometry"/></mxCell>
+        <mxCell id="client" value="Client Logic
+Controllers, utilities, API client" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="310" y="120" width="220" height="140" as="geometry"/></mxCell>
+        <mxCell id="routes" value="Flask Routes
+Sessions, validation, role checks" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="580" y="120" width="210" height="140" as="geometry"/></mxCell>
+        <mxCell id="services" value="Services
+Business rules, ownership, transactions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="840" y="120" width="220" height="140" as="geometry"/></mxCell>
+        <mxCell id="repos" value="Repositories
+Scoped SQL and row mapping" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1110" y="120" width="220" height="140" as="geometry"/></mxCell>
+        <mxCell id="mysql" value="MySQL 8.4
+Users, foods, shopping, outcomes" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1110" y="390" width="220" height="130" as="geometry"/></mxCell>
+        <mxCell id="recipes" value="Recipe Sources
+Local catalogue + TheMealDB" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#FFF6DD;strokeColor=#C58A18;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="310" y="390" width="220" height="130" as="geometry"/></mxCell>
+        <mxCell id="security" value="Security boundary: private repository operations use the authenticated session user ID." style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="50" y="610" width="1280" height="70" as="geometry"/></mxCell>
+        <mxCell id="edge1" value="events" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="browser" target="client"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge2" value="JSON + session cookie" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="client" target="routes"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge3" value="validated input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="routes" target="services"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge4" value="repository call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="services" target="repos"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge5" value="SQLAlchemy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="repos" target="mysql"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge6" value="optional HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="client" target="recipes"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-08-01T00:00:00.000Z" agent="FreshTrack design evidence" type="device" compressed="false">
+  <diagram id="freshtrack" name="Page-1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="FreshTrack Interface Prototype" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1470" height="42" as="geometry"/></mxCell>
+        <mxCell id="login" value="LOGIN / REGISTER
+Brand panel
+Login and registration tabs
+Email and password fields
+Primary action" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="40" y="110" width="500" height="300" as="geometry"/></mxCell>
+        <mxCell id="pantry" value="PANTRY DESKTOP
+Navigation rail
+Add-food form
+Risk guide
+Pantry list and actions" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="650" y="110" width="650" height="300" as="geometry"/></mxCell>
+        <mxCell id="dashboard" value="DASHBOARD
+Pantry totals
+Near-expiry items
+Food-outcome summary" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="40" y="520" width="720" height="280" as="geometry"/></mxCell>
+        <mxCell id="mobile" value="MOBILE PANTRY
+Compact navigation
+Single-column form
+Touch-sized controls
+No horizontal overflow" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#FFF6DD;strokeColor=#C58A18;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="920" y="500" width="300" height="360" as="geometry"/></mxCell>
+        <mxCell id="notes" value="Prototype decisions
+Text plus colour
+Stable controls
+Clear empty/error states
+Desktop and mobile parity" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#F2F4F7;strokeColor=#AAB4C0;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1260" y="500" width="220" height="360" as="geometry"/></mxCell>
+        <mxCell id="edge1" value="successful session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="login" target="pantry"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge2" value="review summary" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="pantry" target="dashboard"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge3" value="responsive adaptation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="pantry" target="mobile"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

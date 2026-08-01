@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" role="img" aria-labelledby="title desc">
+  <title id="title">FreshTrack Database Entity Relationship Design</title>
+  <desc id="desc">MySQL ownership, integrity, and historical food-outcome relationships</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5B6775"/>
+    </marker>
+    <style>
+      .title { font: 700 32px Calibri, Arial, sans-serif; fill: #17324D; }
+      .subtitle { font: 18px Calibri, Arial, sans-serif; fill: #5B6775; }
+      .box-title { font: 700 18px Calibri, Arial, sans-serif; fill: #17324D; }
+      .body { font: 15px Calibri, Arial, sans-serif; fill: #1F2937; }
+      .small { font: 13px Calibri, Arial, sans-serif; fill: #5B6775; }
+      .label { font: 700 13px Calibri, Arial, sans-serif; fill: #176B5B; }
+      .on-dark { fill: #FFFFFF; }
+      .line { fill: none; stroke: #5B6775; stroke-width: 2.2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1500" height="900" fill="#F7F9F7"/>
+  <rect x="24" y="24" width="1452" height="852" rx="10" fill="#FFFFFF" stroke="#D7DEE7" stroke-width="2"/>
+  <text x="58" y="70" class="title">FreshTrack Database Entity Relationship Design</text>
+  <text x="58" y="101" class="subtitle">MySQL ownership, integrity, and historical food-outcome relationships</text>
+
+  <rect x="70" y="165" width="320" height="305" rx="8" fill="#EAF2F8" stroke="#2E74B5" stroke-width="2"/>
+  <rect x="70" y="165" width="320" height="52" rx="8" fill="#DCEAF5"/>
+  <text x="94" y="199" class="box-title">USERS</text>
+  <text x="94" y="250" class="body">PK  id : varchar(64)</text>
+  <text x="94" y="280" class="body">UK  email : varchar(255)</text>
+  <text x="94" y="310" class="body">name : varchar(120)</text>
+  <text x="94" y="340" class="body">password_hash : varchar(255)</text>
+  <text x="94" y="370" class="body">role : enum(user, admin)</text>
+  <text x="94" y="400" class="body">created_at : timestamp</text>
+
+  <rect x="500" y="135" width="365" height="365" rx="8" fill="#E9F5F1" stroke="#176B5B" stroke-width="2"/>
+  <rect x="500" y="135" width="365" height="52" rx="8" fill="#DDF0EA"/>
+  <text x="524" y="169" class="box-title">FOODS</text>
+  <text x="524" y="220" class="body">PK  id : varchar(64)</text>
+  <text x="524" y="250" class="body">FK  user_id -&gt; USERS.id</text>
+  <text x="524" y="280" class="body">name, category : varchar</text>
+  <text x="524" y="310" class="body">quantity, price : decimal</text>
+  <text x="524" y="340" class="body">purchase_date, expiry_date : date</text>
+  <text x="524" y="370" class="body">created_at, updated_at : timestamp</text>
+  <text x="524" y="418" class="small">Index: (user_id, expiry_date)</text>
+  <text x="524" y="448" class="small">Owner delete: CASCADE</text>
+
+  <rect x="500" y="585" width="365" height="235" rx="8" fill="#FFF6DD" stroke="#C58A18" stroke-width="2"/>
+  <rect x="500" y="585" width="365" height="52" rx="8" fill="#FCECC2"/>
+  <text x="524" y="619" class="box-title">SHOPPING_ITEMS</text>
+  <text x="524" y="670" class="body">PK  id : varchar(64)</text>
+  <text x="524" y="700" class="body">FK  user_id -&gt; USERS.id</text>
+  <text x="524" y="730" class="body">name : varchar(160)</text>
+  <text x="524" y="760" class="body">completed : boolean</text>
+  <text x="524" y="790" class="small">Index: (user_id, completed)</text>
+
+  <rect x="1010" y="265" width="400" height="335" rx="8" fill="#EAF2F8" stroke="#2E74B5" stroke-width="2"/>
+  <rect x="1010" y="265" width="400" height="52" rx="8" fill="#DCEAF5"/>
+  <text x="1034" y="299" class="box-title">FOOD_OUTCOMES</text>
+  <text x="1034" y="350" class="body">PK  id : varchar(64)</text>
+  <text x="1034" y="380" class="body">FK  user_id -&gt; USERS.id</text>
+  <text x="1034" y="410" class="body">FK  food_id -&gt; FOODS.id (nullable)</text>
+  <text x="1034" y="440" class="body">food_name : varchar(120)</text>
+  <text x="1034" y="470" class="body">outcome : enum</text>
+  <text x="1034" y="500" class="body">recorded_at : timestamp</text>
+  <text x="1034" y="548" class="small">Food delete: SET NULL</text>
+  <text x="1034" y="576" class="small">Owner delete: CASCADE</text>
+
+  <path d="M390 270 H500" class="line"/>
+  <path d="M310 470 V702 H500" class="line"/>
+  <path d="M390 420 H450 V540 H930 V385 H1010" class="line"/>
+  <path d="M865 340 H940 V450 H1010" class="line"/>
+  <text x="409" y="254" class="label">1 owns 0..*</text>
+  <text x="322" y="690" class="label">1 owns 0..*</text>
+  <text x="690" y="530" class="label">1 records 0..*</text>
+  <text x="900" y="430" class="label">0..1 source</text>
+
+  <rect x="1010" y="675" width="400" height="145" rx="8" fill="#F2F4F7" stroke="#AAB4C0" stroke-width="1.5"/>
+  <text x="1034" y="710" class="box-title">Integrity Rules</text>
+  <text x="1034" y="745" class="body">Unique email and allowlisted roles/outcomes</text>
+  <text x="1034" y="775" class="body">Transactional outcome + pantry update</text>
+  <text x="1034" y="805" class="body">User-scoped indexes for private queries</text>
+</svg>

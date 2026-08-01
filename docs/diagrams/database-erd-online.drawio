@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-08-01T00:00:00.000Z" agent="FreshTrack design evidence" type="device" compressed="false">
+  <diagram id="freshtrack" name="Page-1">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="FreshTrack Database ERD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D" vertex="1" parent="1"><mxGeometry x="40" y="24" width="1320" height="42" as="geometry"/></mxCell>
+        <mxCell id="users" value="USERS
+PK id
+UK email
+name
+password_hash
+role
+created_at" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="60" y="130" width="280" height="260" as="geometry"/></mxCell>
+        <mxCell id="foods" value="FOODS
+PK id
+FK user_id
+name, category
+quantity, price
+purchase_date, expiry_date" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#E9F5F1;strokeColor=#176B5B;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="450" y="100" width="330" height="300" as="geometry"/></mxCell>
+        <mxCell id="shopping" value="SHOPPING_ITEMS
+PK id
+FK user_id
+name
+completed
+created_at" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#FFF6DD;strokeColor=#C58A18;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="450" y="500" width="330" height="240" as="geometry"/></mxCell>
+        <mxCell id="outcomes" value="FOOD_OUTCOMES
+PK id
+FK user_id
+FK food_id (nullable)
+food_name
+outcome
+recorded_at" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#EAF2F8;strokeColor=#2E74B5;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="930" y="250" width="360" height="300" as="geometry"/></mxCell>
+        <mxCell id="integrity" value="Integrity
+Unique email
+CASCADE owner data
+SET NULL source food
+Transactional outcome update" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;align=left;verticalAlign=top;spacingTop=12;spacingLeft=12;fontSize=14;fontColor=#1F2937;fillColor=#F2F4F7;strokeColor=#AAB4C0;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="930" y="620" width="360" height="160" as="geometry"/></mxCell>
+        <mxCell id="edge1" value="1 owns 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="users" target="foods"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge2" value="1 owns 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="users" target="shopping"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge3" value="1 records 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="users" target="outcomes"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="edge4" value="0..1 source" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5B6775;" edge="1" parent="1" source="foods" target="outcomes"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

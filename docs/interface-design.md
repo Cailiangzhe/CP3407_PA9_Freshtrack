@@ -23,6 +23,17 @@ The final interface follows five design goals:
 | `dashboard.html` | Pantry totals, near-expiry records, and food-outcome summary | US12 |
 | `admin.html` | Protected testing support and database record inspection | US15 |
 
+## Prototype Tool Evidence
+
+The interface design is supported by an editable diagrams.net wireframe prototype covering authentication, pantry management, dashboard review, and the mobile pantry flow. The frames provide traceability from the early interaction design to the implemented pages shown later in this document.
+
+![FreshTrack interface prototype](ui-design/freshtrack-interface-prototype.svg)
+
+- Online prototype editor: [diagrams.net](https://app.diagrams.net/)
+- Editable prototype: [`freshtrack-interface-prototype.drawio`](ui-design/freshtrack-interface-prototype.drawio)
+- Repository preview: [`freshtrack-interface-prototype.svg`](ui-design/freshtrack-interface-prototype.svg)
+- Story coverage: US01-US04 authentication and pantry entry, US12 dashboard review, and US14 responsive mobile behaviour.
+
 ## Visual System
 
 - Deep green identifies FreshTrack navigation and primary actions.

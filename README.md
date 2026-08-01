@@ -170,7 +170,3 @@ Priority follows the project scale where **10 is highest** and **50 is lowest**.
 ## Project Status
 
 The current application includes the planned US01-US15 workflows, MySQL persistence, Flask session authentication, external recipe enrichment with local fallback data, automated frontend and backend tests, responsive layouts, and a role-protected admin support view.
-
-## AI Use Declaration
-
-Generative AI was used to assist in drafting and structuring project documentation. All content and code were reviewed, edited, tested, and approved by the team before submission. This use is acknowledged in line with the CP3407 assessment guidance.

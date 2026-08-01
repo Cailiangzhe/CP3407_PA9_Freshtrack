@@ -22,7 +22,16 @@ This documentation describes the implemented Iteration 3 system. It connects the
 | [Add Food Sequence](add-food-sequence-diagram.md) | Client validation, authenticated API request, persistence, and refresh |
 | [Interface Design](interface-design.md) | Page responsibilities, visual rules, accessibility, responsive behaviour, and screenshots |
 
-Editable Mermaid source files are stored in [`docs/diagrams`](diagrams). GitHub renders the diagrams directly in the linked Markdown documents. The same source can be opened in the Mermaid Live Editor for presentation or further editing. The database schema can also be inspected in MySQL Workbench.
+## Design Tool Evidence
+
+| Design area | Online tool | Editable source | Repository preview |
+|---|---|---|---|
+| Component architecture | [diagrams.net](https://app.diagrams.net/) | [`architecture-online.drawio`](diagrams/architecture-online.drawio) | [`architecture-online.svg`](diagrams/architecture-online.svg) |
+| Class and sequence diagrams | [Mermaid Live Editor](https://mermaid.live/) | [Mermaid source directory](diagrams) | GitHub-rendered diagrams in the linked design pages |
+| Database ERD | [diagrams.net](https://app.diagrams.net/) | [`database-erd-online.drawio`](diagrams/database-erd-online.drawio) | [`database-erd-online.svg`](diagrams/database-erd-online.svg) |
+| Interface prototype | [diagrams.net](https://app.diagrams.net/) | [`freshtrack-interface-prototype.drawio`](ui-design/freshtrack-interface-prototype.drawio) | [`freshtrack-interface-prototype.svg`](ui-design/freshtrack-interface-prototype.svg) |
+
+The `.drawio` files use the native diagrams.net XML format. They can be reviewed or edited online by opening [diagrams.net](https://app.diagrams.net/) and selecting **File > Open From > Device**. Mermaid sources remain available for the class and sequence diagrams, while the implemented MySQL schema can be inspected in MySQL Workbench.
 
 ## Implemented Component Model
 

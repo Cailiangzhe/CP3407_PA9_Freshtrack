@@ -46,7 +46,17 @@ erDiagram
     }
 ```
 
-Editable source: [`diagrams/database-erd.mmd`](diagrams/database-erd.mmd). SQL implementation: [`../backend/schema.sql`](../backend/schema.sql).
+Editable Mermaid source: [`diagrams/database-erd.mmd`](diagrams/database-erd.mmd). SQL implementation: [`../backend/schema.sql`](../backend/schema.sql).
+
+## Online ERD Tool Evidence
+
+The database relationship model is also provided as an editable diagrams.net ERD. Its entities, keys, ownership cardinalities, delete rules, and indexes are cross-checked against `backend/schema.sql`.
+
+![FreshTrack database ERD](diagrams/database-erd-online.svg)
+
+- Online editor: [diagrams.net](https://app.diagrams.net/)
+- Editable source: [`database-erd-online.drawio`](diagrams/database-erd-online.drawio)
+- Repository preview: [`database-erd-online.svg`](diagrams/database-erd-online.svg)
 
 ## Table Decisions
 

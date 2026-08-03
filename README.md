@@ -87,6 +87,10 @@ A complete Compose image build and container acceptance run is recorded in the D
 
 The container configuration deliberately requires private secrets through `.env`; no passwords are committed to the repository.
 
+## User Guide
+
+The [FreshTrack User Guide](docs/user-guide.md) provides step-by-step instructions for account access, pantry management, expiry risk, use-soon filtering, shopping and smart suggestions, recipes, food outcomes, the dashboard, administrator access, privacy, and troubleshooting.
+
 ## Engineering Process and Tools
 
 The [Engineering Process page](docs/engineering-process.md) records the real Issue, project board, branch, commit, Pull Request, CI, defect-tracking, iteration, and Definition of Done workflow used by the team.

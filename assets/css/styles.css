@@ -2082,3 +2082,90 @@ body[data-page="dashboard"] .outcome-summary-list > div:nth-child(4) dt::before 
     min-height: 120px;
   }
 }
+
+
+/* Shared FreshTrack brand assets used across public and authenticated pages. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.auth-brand {
+  width: min(390px, 100%);
+  margin-bottom: 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 16px;
+}
+
+.auth-brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.workspace-heading {
+  min-width: 0;
+}
+
+.workspace-brand {
+  display: inline-flex;
+  max-width: 190px;
+  align-items: center;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+
+.workspace-brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.workspace-context {
+  min-width: 0;
+  margin-top: 16px;
+}
+
+@media (min-width: 841px) {
+  body[data-page="pantry"] .workspace-header::before,
+  body[data-page="dashboard"] .workspace-header::before,
+  body[data-page="admin"] .workspace-header::before {
+    display: none;
+  }
+
+  body[data-page="pantry"] .workspace-header > .workspace-heading,
+  body[data-page="dashboard"] .workspace-header > .workspace-heading,
+  body[data-page="admin"] .workspace-header > .workspace-heading {
+    margin-top: 0;
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  body[data-page="pantry"] .workspace-header .workspace-context,
+  body[data-page="dashboard"] .workspace-header .workspace-context,
+  body[data-page="admin"] .workspace-header .workspace-context {
+    margin-top: 28px;
+    border-left: 3px solid #79aa8d;
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-brand {
+    width: min(290px, 100%);
+    margin-bottom: 14px;
+    padding: 9px 12px;
+  }
+
+  .workspace-brand {
+    max-width: 170px;
+  }
+}

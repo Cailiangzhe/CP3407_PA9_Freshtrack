@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FreshTrack - Pantry</title>
+  <link rel="icon" type="image/png" href="assets/images/freshtrack-mark.png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="pantry" hidden>
@@ -11,9 +12,14 @@
     <!-- Private user workspace: this page is protected by main.js. -->
     <section class="workspace">
       <header class="workspace-header">
-        <div>
-          <p class="eyebrow">Private pantry workspace</p>
-          <h1 id="welcomeTitle">Welcome</h1>
+        <div class="workspace-heading">
+          <a class="workspace-brand" href="pantry.html" aria-label="FreshTrack pantry">
+            <img class="workspace-brand-logo" src="assets/images/freshtrack-logo.png" alt="FreshTrack">
+          </a>
+          <div class="workspace-context">
+            <p class="eyebrow">Private pantry workspace</p>
+            <h1 id="welcomeTitle">Welcome</h1>
+          </div>
         </div>
         <nav class="header-actions" aria-label="Application navigation">
           <a class="ghost-button nav-link" data-admin-only href="admin.html" hidden>Admin</a>

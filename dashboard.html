@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FreshTrack - Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/images/freshtrack-mark.png">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="dashboard" hidden>
@@ -11,9 +12,14 @@
     <!-- Private dashboard: main.js confirms the Flask session before revealing this page. -->
     <section class="workspace">
       <header class="workspace-header">
-        <div>
-          <p class="eyebrow">FreshTrack overview</p>
-          <h1 id="dashboardTitle">Dashboard</h1>
+        <div class="workspace-heading">
+          <a class="workspace-brand" href="pantry.html" aria-label="FreshTrack pantry">
+            <img class="workspace-brand-logo" src="assets/images/freshtrack-logo.png" alt="FreshTrack">
+          </a>
+          <div class="workspace-context">
+            <p class="eyebrow">FreshTrack overview</p>
+            <h1 id="dashboardTitle">Dashboard</h1>
+          </div>
         </div>
         <nav class="header-actions" aria-label="Application navigation">
           <a class="ghost-button nav-link" data-admin-only href="admin.html" hidden>Admin</a>

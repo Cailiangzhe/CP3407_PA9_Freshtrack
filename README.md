@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/freshtrack-logo.png" alt="FreshTrack logo" width="460">
+</p>
+
 # FreshTrack - Smart Pantry and Food Waste Reduction App
 
 [![FreshTrack tests](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Cailiangzhe/CP3407_PA9_Freshtrack/actions/workflows/tests.yml)
@@ -47,7 +51,9 @@ Students in shared accommodation, working adults with a weekly grocery routine, 
 
 ## Design Documentation
 
-The final design evidence is collected in [FreshTrack Design Documentation](docs/design.md). It includes:
+The final design evidence is collected in [FreshTrack Design Documentation](docs/design.md). The approved FreshTrack identity combines a pantry outline, a fresh leaf, and a completion check to represent food storage, freshness, and reliable tracking. The full logo is used on authentication pages and documentation, while the compact mark is used as the browser icon.
+
+The design evidence includes:
 
 - the implemented system architecture;
 - a current backend class diagram;

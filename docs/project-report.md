@@ -65,6 +65,10 @@ FreshTrack uses a layered design:
 
 The [Design Documentation](design.md) links the architecture, class model, database ERD, login and add-food sequences, interface rationale, editable Mermaid sources, and implemented component traceability.
 
+The final visual identity combines a pantry outline, green leaf, and amber check to represent food storage, freshness, waste reduction, and reliable tracking. The same logo is applied to authentication pages, authenticated navigation, browser tabs, repository documentation, and the final written report.
+
+![FreshTrack logo](../assets/images/freshtrack-logo.png)
+
 ## Implementation Decisions
 
 The implementation favours explicit ownership and controlled failure behaviour:

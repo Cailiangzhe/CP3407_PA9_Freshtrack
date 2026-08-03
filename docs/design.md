@@ -11,6 +11,14 @@ This documentation describes the implemented Iteration 3 system. It connects the
 - Provide responsive user workflows on desktop and mobile.
 - Keep external recipe failures from blocking the core pantry workflow.
 
+## Brand Identity
+
+![FreshTrack logo](../assets/images/freshtrack-logo.png)
+
+The FreshTrack identity combines three project ideas in one compact mark: a pantry outline represents stored household food, a green leaf represents freshness and waste reduction, and an amber check represents reliable inventory tracking. Deep green provides continuity with the implemented interface, while the restrained amber accent highlights action without competing with expiry-risk colours.
+
+The horizontal logo is used on login and registration pages, authenticated workspace navigation, repository documentation, and the final report. A compact mark is also supplied for browser tabs. Both assets retain clear spacing and legibility at desktop and mobile sizes.
+
 ## Design Evidence
 
 | Document | Evidence provided |
